@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة إدارة المحتوى — ثبات الأمجاد</title>
+<link rel="icon" href="./assets/img/icon-32.png">
+<link rel="stylesheet" href="assets/css/fonts-only.css">
+<style>
+  :root{
+    --ink:#0a1f52; --ink9:#001a4f; --ink8:#01216b; --ink7:#072c7a;
+    --gold:#c9902e; --gold2:#b8801f; --gold3:#e3bd7a; --gold5:#f8f0df;
+    --sand:#f6f2ea; --line:#e3ddcf; --text:#2b3047; --muted:#6b7086; --muted2:#8b8fa3;
+    --ok:#1e7a45; --bad:#b3362a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'IBM Plex Sans Arabic','Almarai',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+       background:var(--sand);color:var(--text);font-size:14.5px;line-height:1.75}
+  h1,h2,h3,h4{color:var(--ink);margin:0;line-height:1.3}
+  a{color:var(--ink)}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  input,select,textarea{font:inherit;color:var(--text);width:100%;padding:8px 10px;
+    border:1px solid var(--line);border-radius:3px;background:#fff}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);
+    box-shadow:0 0 0 3px rgba(201,144,46,.14)}
+  textarea{min-height:80px;resize:vertical;font-family:inherit;line-height:1.7}
+  [dir=ltr]{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:12.5px}
+
+  .shell{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+  aside{background:var(--ink9);color:rgba(255,255,255,.75);padding:18px 12px;
+        position:sticky;top:0;height:100vh;overflow-y:auto}
+  aside .brand{display:flex;align-items:center;gap:10px;padding:0 8px 16px;
+        border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:14px}
+  aside .brand img{height:34px}
+  aside .brand span{font-size:11px;letter-spacing:.14em;color:var(--gold3);text-transform:uppercase}
+  aside button.nav{display:flex;align-items:center;gap:9px;width:100%;text-align:start;
+        padding:9px 12px;border-radius:3px;font-size:13.5px;color:rgba(255,255,255,.75);margin-bottom:2px}
+  aside button.nav:hover{background:rgba(255,255,255,.07);color:#fff}
+  aside button.nav.on{background:var(--ink7);color:#fff;box-shadow:inset 3px 0 0 var(--gold)}
+  aside .grp{font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+        color:rgba(255,255,255,.3);padding:14px 12px 5px}
+  main{padding:0;min-width:0}
+  .bar{background:#fff;border-bottom:1px solid var(--line);padding:12px 20px;
+       display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10;flex-wrap:wrap}
+  .bar h1{font-size:16px;flex:1}
+  .btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:3px;
+       font-size:13px;font-weight:600;border:1px solid transparent;white-space:nowrap;transition:.18s}
+  .btn--gold{background:var(--gold);color:#fff}
+  .btn--gold:hover{background:var(--gold2)}
+  .btn--ink{background:var(--ink);color:#fff}
+  .btn--ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+  .btn--ghost:hover{border-color:var(--gold);color:var(--gold)}
+  .btn--bad{background:#fff;border-color:#eccac4;color:var(--bad)}
+  .btn--bad:hover{background:var(--bad);color:#fff}
+  .btn--sm{padding:5px 10px;font-size:12px}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .content{padding:20px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:4px;margin-bottom:16px}
+  .card__h{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;
+           align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+  .card__h h3{font-size:14.5px}
+  .card__b{padding:16px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{background:var(--ink);color:#fff;text-align:start;padding:9px 11px;
+     font-size:11.5px;font-weight:600;white-space:nowrap}
+  td{padding:9px 11px;border-bottom:1px solid #eee9dd;vertical-align:middle}
+  tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:#fbf9f4}
+  .thumb{width:48px;height:34px;object-fit:cover;border-radius:2px;background:var(--sand);display:block}
+  .chip{display:inline-block;padding:1px 8px;border-radius:20px;background:var(--sand);font-size:11px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:820px){.shell{grid-template-columns:1fr}aside{position:static;height:auto}
+    .grid2,.grid3{grid-template-columns:1fr}}
+  .field{display:grid;gap:5px;margin-bottom:12px}
+  .field label{font-size:12.5px;font-weight:600;color:var(--ink)}
+  .field .help{font-size:11.5px;color:var(--muted2)}
+  .modal{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:18px}
+  .modal.on{display:grid}
+  .modal__bg{position:absolute;inset:0;background:rgba(0,20,60,.6);backdrop-filter:blur(3px)}
+  .modal__p{position:relative;background:#fff;border-radius:5px;width:min(760px,100%);
+            max-height:92vh;display:flex;flex-direction:column;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+  .modal__h{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;
+            justify-content:space-between;align-items:center}
+  .modal__h h2{font-size:15.5px}
+  .modal__b{padding:18px;overflow-y:auto;flex:1}
+  .modal__f{padding:12px 18px;border-top:1px solid var(--line);display:flex;
+            justify-content:flex-end;gap:8px;background:#fdfcf9}
+  .toast{position:fixed;top:14px;left:14px;z-index:200;background:var(--ink);color:#fff;
+         padding:10px 15px;border-radius:3px;font-size:13px;box-shadow:0 12px 34px -10px rgba(0,0,0,.5);
+         border-inline-start:3px solid var(--gold);max-width:340px}
+  .toast.ok{border-inline-start-color:#3fbf72}
+  .toast.bad{border-inline-start-color:#e05a4a;background:#7d2a20}
+  .gate{position:fixed;inset:0;background:var(--ink9);display:grid;place-items:center;padding:20px;z-index:300}
+  .gate .card{max-width:430px;width:100%;padding:30px;margin:0}
+  .gate img{height:44px;margin-bottom:18px}
+  .gate p{color:var(--muted);font-size:13px;margin:0 0 16px;line-height:1.8}
+  .gate code{background:var(--sand);padding:2px 6px;border-radius:3px;font-size:12px}
+  .msg{margin-top:10px;font-size:12.5px;padding:8px 11px;border-radius:3px;display:none}
+  .msg.on{display:block}
+  .msg.bad{background:#fdf3f2;border:1px solid #f0c3bd;color:var(--bad)}
+  .msg.ok{background:#eef9f2;border:1px solid #b9e3c9;color:var(--ok)}
+  .status{font-size:11.5px;color:var(--muted2);display:flex;align-items:center;gap:6px}
+  .status b{color:var(--ink)}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}
+  .dot.busy{background:var(--gold);animation:p 1s infinite}
+  .dot.bad{background:var(--bad)}
+  @keyframes p{50%{opacity:.3}}
+</style>
+</head>
+<body>
+
+<!-- gate -->
+<div class="gate" id="gate">
+  <div class="card">
+    <img src="./assets/img/logo-full.png" alt="ثبات الأمجاد">
+    <h2 style="font-size:19px;margin-bottom:6px">لوحة إدارة المحتوى</h2>
+    <p>هذه اللوحة تعمل مباشرة على مستودع GitHub — كل حفظ يُنشئ تعديلاً ويُعيد نشر الموقع تلقائياً.</p>
+    <div class="field">
+      <label>المستودع (owner/repo)</label>
+      <input id="gRepo" dir="ltr" placeholder="username/thabat-alamjad">
+    </div>
+    <div class="field">
+      <label>رمز الوصول (Personal Access Token)</label>
+      <input id="gToken" type="password" dir="ltr" placeholder="github_pat_…">
+      <span class="help">استخدم رمزاً من نوع <span dir="ltr">Fine-grained token</span>، وحدّد الصلاحية:</span>
+      <span class="help" dir="ltr" style="margin:4px 0 6px;text-align:left"><code>Contents</code> → <b>Read and write</b> · repo: <code>thabat-alamjad</code></span>
+      <span class="help">يُحفظ الرمز في متصفحك فقط، ولا يُرسل إلى أي جهة سوى</span>
+      <span class="help" dir="ltr" style="margin-top:2px;text-align:left"><code>api.github.com</code></span>
+    </div>
+    <div class="msg" id="gMsg"></div>
+    <button class="btn btn--gold" id="gGo" style="width:100%;justify-content:center;margin-top:8px">اتصال</button>
+  </div>
+</div>
+
+<div class="shell" id="shell" style="display:none">
+  <aside>
+    <div class="brand">
+      <img src="./assets/img/logo-light.png" alt="">
+      <span>الإدارة</span>
+    </div>
+    <button class="nav on" data-v="dash">نظرة عامة</button>
+    <div class="grp">المحتوى</div>
+    <button class="nav" data-v="services">الخدمات</button>
+    <button class="nav" data-v="projects">سجل المشاريع</button>
+    <button class="nav" data-v="cases">صفحات المشاريع</button>
+    <button class="nav" data-v="gallery">معرض الأعمال</button>
+    <button class="nav" data-v="clients">العملاء والشعارات</button>
+    <button class="nav" data-v="about">من نحن والقيم</button>
+    <button class="nav" data-v="pages">نصوص الصفحات</button>
+    <button class="nav" data-v="brand">بيانات الشركة</button>
+    <button class="nav" data-v="settings">الإعدادات</button>
+    <div class="grp">النظام</div>
+    <button class="nav" data-v="raw">JSON الكامل</button>
+    <button class="nav" data-v="about-panel">كيف تعمل اللوحة؟</button>
+    <div style="padding:16px 8px 0">
+      <a class="btn btn--ghost btn--sm" href="./index.html" target="_blank" style="width:100%;justify-content:center">عرض الموقع ↗</a>
+    </div>
+  </aside>
+
+  <main>
+    <div class="bar">
+      <h1 id="ttl">نظرة عامة</h1>
+      <span class="status" id="status"><span class="dot"></span> متصل</span>
+      <button class="btn btn--ghost btn--sm" id="disc">قطع الاتصال</button>
+    </div>
+    <div class="content" id="view"></div>
+  </main>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal__bg" data-x></div>
+  <div class="modal__p">
+    <div class="modal__h"><h2 id="mT"></h2><button class="btn btn--ghost btn--sm" data-x>إغلاق</button></div>
+    <div class="modal__b" id="mB"></div>
+    <div class="modal__f" id="mF"></div>
+  </div>
+</div>
+
+<script>
+/* ------------------------------------------------------------------ seed */
+const SEED = {"brand": {"ar": "ثبات الأمجاد", "en": "Thabat Al-Amjad", "legal_ar": "شركة ثبات الأمجاد للتجارة والمقاولات", "legal_en": "Thabat Al-Amjad Trading & Contracting Co.", "short_ar": "ثبات الأمجاد للمقاولات العامة", "short_en": "Thabat Al-Amjad Contracting", "tagline_ar": "ثباتٌ يبني الأمجاد", "tagline_en": "Stability That Builds Glory", "email": "abwqaydalhatam@gmail.com", "phone_gm": ["0544262046", "+966544262046"], "phone_exec": ["0557552062", "+966557552062"], "cr": "7052793150", "cr_date_ar": "02/12/2025", "vat": "3144525403", "tax_reg": "314452540300003", "vat_cert": "100251158288258", "vat_cert_date_ar": "13/12/2025", "address_ar": "الرياض — حي الدار البيضاء، طريق عرفات، مبنى 2733", "address_en": "Riyadh — Al-Dar Al-Baida District, Arafat Branch Rd, Building 2733", "postal": "14517", "short_address": "R M D B 2 7 3 3", "secondary": "8460", "city_ar": "الرياض", "city_en": "Riyadh", "country_ar": "المملكة العربية السعودية", "country_en": "Kingdom of Saudi Arabia", "gm_ar": "م. أبو سلطان", "gm_en": "Eng. Abu Sultan", "exec_ar": "م. أبو قايد", "exec_en": "Eng. Abu Qaid"}, "stats": [{"value": 20, "suffix": "", "ar": "مشروعاً منفذاً", "en": "Executed projects"}, {"value": 12, "suffix": "", "ar": "قطاعاً تخصصياً", "en": "Specialised sectors"}, {"value": 14, "suffix": "", "ar": "موقعاً جغرافياً", "en": "Locations across KSA"}, {"value": 20, "suffix": "", "ar": "عميلاً استراتيجياً", "en": "Strategic clients"}], "services": [{"id": "buildings", "icon": "building", "ar": "أعمال تنفيذ المباني", "en": "Building Construction", "short_ar": "تنفيذ المباني السكنية والتجارية والإدارية من العظم حتى التسليم — خرسانة مسلحة، بلوك، وتشطيبات كاملة.", "short_en": "Residential, commercial and administrative buildings delivered from structure to handover — reinforced concrete, blockwork and full finishing.", "bullets_ar": ["أعمال العظم والخرسانة المسلحة", "جدران البلوك والقواطع", "التشطيبات المعمارية الكاملة", "الإشراف الهندسي وإدارة الموقع"], "bullets_en": ["Structural & reinforced concrete works", "Blockwork and partitions", "Complete architectural finishing", "Engineering supervision and site management"]}, {"id": "hangars", "icon": "warehouse", "ar": "الهناجر والمستودعات", "en": "Hangars & Warehouses", "short_ar": "تصميم وإنشاء هناجر ومستودعات واسعة المساحات بهياكل معدنية وصفائح معزولة وأرضيات صناعية.", "short_en": "Design and construction of wide-span hangars and warehouses with steel frames, insulated panels and industrial floors.", "bullets_ar": ["أساسات وجسور أرضية وأرضيات خرسانية", "هياكل معدنية واسعة البحر (Large Span)", "تغطيات معزولة وأبواب وتهوية وإنارة", "تسليم مفتاحي بمرحلة واحدة"], "bullets_en": ["Foundations, grade beams and concrete floors", "Large-span steel frames", "Insulated cladding, doors, ventilation and lighting", "Single-contract turnkey delivery"]}, {"id": "steel", "icon": "steel", "ar": "الهيكل الحديدي للمنشآت", "en": "Steel Structures", "short_ar": "تصنيع وتوريد وتركيب الهياكل المعدنية والجملونات والجسور الحديدية للمنشآت الصناعية.", "short_en": "Fabrication, supply and erection of steel frames, trusses and girders for industrial facilities.", "bullets_ar": ["تصنيع الجملونات والقوائم المعدنية", "تجميع وتركيب وربط الهياكل ميدانياً", "أعمال اللحام والتقويات وضبط الميول", "اختبار وصلات اللحام قبل التغطية"], "bullets_en": ["Fabrication of trusses and steel columns", "Site assembly, erection and bolting", "Welding, bracing and alignment control", "Weld inspection before cladding"]}, {"id": "industrial", "icon": "industrial", "ar": "الأعمال الصناعية والمنشآت المتخصصة", "en": "Industrial Works", "short_ar": "منشآت صناعية متخصصة وورش إنتاج وأرضيات صناعية عالية التحمل.", "short_en": "Specialised industrial facilities, production workshops and heavy-duty industrial floors.", "bullets_ar": ["منشآت وورش إنتاج متخصصة", "أرضيات صناعية مصقولة عالية التحمل", "قواعد ومراسٍ للمعدات والآلات", "أعمال حماية وتهوية بيئة العمل"], "bullets_en": ["Specialised facilities and production workshops", "Polished heavy-duty industrial floors", "Equipment and machinery bases", "Workplace protection and ventilation works"]}, {"id": "mep", "icon": "mep", "ar": "الأعمال الكهربائية والميكانيكية", "en": "MEP Works", "short_ar": "تمديدات كهربائية وميكانيكية ولوحات وإنارة وتمديدات مكافحة حريق وتهوية.", "short_en": "Electrical and mechanical installations, panels, lighting, fire-fighting and ventilation systems.", "bullets_ar": ["تمديدات كهربائية ولوحات توزيع", "إنارة داخلية وخارجية", "تمديدات مكافحة الحريق والتهوية", "أعمال صحية وميكانيكية"], "bullets_en": ["Electrical installations and distribution panels", "Internal and external lighting", "Fire-fighting and ventilation systems", "Plumbing and mechanical works"]}, {"id": "finishing", "icon": "finishing", "ar": "أعمال التشطيبات المعمارية", "en": "Architectural Finishing", "short_ar": "تشطيبات داخلية وخارجية وواجهات وبلاط وأسقف ودهانات بمستوى تسليم المفتاح.", "short_en": "Interior and exterior finishing, façades, tiling, ceilings and paint at turnkey level.", "bullets_ar": ["تشطيبات داخلية وخارجية", "واجهات وأسقف وبلاط ودهانات", "أعمال الألمنيوم والزجاج", "تسليم المفتاح والتسليم المرحلي"], "bullets_en": ["Interior and exterior finishing", "Façades, ceilings, tiling and paints", "Aluminium and glazing works", "Turnkey and phased handover"]}, {"id": "poultry", "icon": "poultry", "ar": "حظائر الدواجن", "en": "Poultry Houses", "short_ar": "تنفيذ كامل وإنشاء متخصص لحظائر الدواجن — تربية لاحم وبياض بمعدات متكاملة.", "short_en": "Full-scope construction and specialised fit-out of poultry houses — broiler and layer — with integrated equipment.", "bullets_ar": ["إنشاء وترميم حظائر اللاحم والبياض", "توريد وتركيب أنظمة الدواجن المتكاملة", "أعمال الخرسانة والهياكل والتغطيات", "أنظمة التهوية والتغذية والتبريد"], "bullets_en": ["Construction and renovation of broiler and layer houses", "Supply and installation of integrated poultry systems", "Concrete, structure and cladding works", "Ventilation, feeding and cooling systems"]}, {"id": "fencing", "icon": "fence", "ar": "الشبك والسياجات الأمنية", "en": "Security Fencing", "short_ar": "توريد وتركيب السياجات الأمنية وشبك الشينكو والأسلاك الشائكة والبوابات.", "short_en": "Supply and installation of security fences, chain-link, barbed wire and gates.", "bullets_ar": ["سياج شبيك Chain-Link", "أسلاك شائكة وأعمدة مجلفنة", "بوابات أمنية ومحطات دخول", "تنفيذ لمشاريع النفط والبنية التحتية"], "bullets_en": ["Chain-link fencing systems", "Concertina wire and galvanised posts", "Security gates and access points", "Delivery for oil-sector and infrastructure projects"]}, {"id": "canopies", "icon": "canopy", "ar": "المظلات والسواتر", "en": "Canopies & Screens", "short_ar": "مظلات سيارات ومدارس وسواتر حديدية وخشبية بتصاميم هندسية متينة.", "short_en": "Car-park and school canopies, steel and timber screens with robust engineered detailing.", "bullets_ar": ["مظلات مواقف ومدارس ومنشآت", "سواتر حديدية وخشبية", "هياكل تظليل معمارية", "تركيب ومعالجة سطحية متينة"], "bullets_en": ["Car-park, school and facility canopies", "Steel and timber screens", "Architectural shading structures", "Durable finishes and surface protection"]}, {"id": "roads", "icon": "road", "ar": "أعمال الطرق والأسفلت", "en": "Roads & Asphalt", "short_ar": "سفلت الطرق الداخلية والأرصفة والبردورات وأعمال التسوية والدمك للطرق الخدمية.", "short_en": "Asphalt for internal roads, sidewalks, kerbs, grading and compaction for service roads.", "bullets_ar": ["سفلت الطرق الداخلية والخدمية", "أرصفة وبردورات", "أعمال التسوية والدمك", "العلامات والسلامة المرورية"], "bullets_en": ["Internal and service-road asphalt", "Sidewalks and kerbs", "Grading and compaction", "Road markings and traffic safety"]}, {"id": "infrastructure", "icon": "infra", "ar": "أعمال البنية التحتية", "en": "Infrastructure & Utilities", "short_ar": "حفر وتمديد شبكات المياه والصرف والكهرباء وغرف التفتيش والردم المدك.", "short_en": "Excavation and installation of water, drainage and electrical networks, inspection chambers and compacted backfill.", "bullets_ar": ["حفر وتمديد شبكات المياه والصرف", "غرف التفتيش والمناهل", "تمديدات كهرباء واتصالات أرضية", "الردم المدك والاختبارات"], "bullets_en": ["Excavation and utility network installation", "Inspection chambers and manholes", "Underground power and telecom ducts", "Compacted backfill and testing"]}, {"id": "renovation", "icon": "renovation", "ar": "أعمال الترميم والتدعيم", "en": "Renovation & Strengthening", "short_ar": "ترميم المنشآت القائمة وتدعيم الهياكل وإعادة تأهيل المباني والمرافق.", "short_en": "Renovation of existing facilities, structural strengthening and rehabilitation of buildings and utilities.", "bullets_ar": ["ترميم المنشآت القائمة", "تدعيم الهياكل الخرسانية والمعدنية", "إعادة تأهيل المباني والمرافق", "معالجات إنشائية وفق الكود"], "bullets_en": ["Renovation of existing facilities", "Strengthening concrete and steel structures", "Rehabilitation of buildings and utilities", "Code-compliant structural treatments"]}], "clients": [{"ar": "شركة سالكو السعودية", "en": "SALCO Saudi", "logo": null}, {"ar": "شركة المجال العربي", "en": "Al-Majal Al-Arabi Group", "logo": "almajal"}, {"ar": "شركة إنجازكو", "en": "Enjazco", "logo": "enjazco"}, {"ar": "شركة العيوني", "en": "Al-Ayuni", "logo": null}, {"ar": "شركة فيصل العلوي", "en": "Faisal Al-Alawi", "logo": null}, {"ar": "شركة نسما", "en": "Nesma & Partners", "logo": "nesma"}, {"ar": "شركة حمزة الديري للمقاولات", "en": "Hamza M. Al-Deri Construction", "logo": "alderi"}, {"ar": "شركة المردوف", "en": "Al-Mardouf", "logo": null}, {"ar": "صندوق التنمية الزراعية", "en": "Agricultural Development Fund", "logo": null}, {"ar": "شركة نزاك", "en": "Nazak", "logo": null}, {"ar": "شركة بتروجيت المصرية", "en": "Petrojet Egypt", "logo": "petrojet"}, {"ar": "جمعية إحسان", "en": "Ihsan Association", "logo": "ihsan"}, {"ar": "جمعية التربة", "en": "Turba Association", "logo": null}, {"ar": "شركة صقور العرب", "en": "Suqur Al-Arab", "logo": null}, {"ar": "شركة نسرين", "en": "Nesreen", "logo": null}, {"ar": "شركة غيث", "en": "Ghaith", "logo": null}, {"ar": "شركة أرياش", "en": "Ariash", "logo": "aryash"}, {"ar": "شركة العامر", "en": "Al-Amer", "logo": "alamer"}, {"ar": "مؤسسة أجداد المجد", "en": "Ajdad Al-Majd", "logo": null}, {"ar": "شركة الصميت", "en": "Al-Sumait", "logo": null}], "logos": [{"slug": "aramco", "ar": "أرامكو السعودية", "en": "Saudi Aramco"}, {"slug": "neom", "ar": "نيوم", "en": "NEOM"}, {"slug": "othaim", "ar": "أسواق عبدالله العثيم", "en": "Abdullah Al-Othaim Markets"}, {"slug": "nesma", "ar": "نسما وشركاؤها", "en": "Nesma & Partners"}, {"slug": "petrojet", "ar": "بتروجيت المصرية", "en": "Petrojet Egypt"}, {"slug": "salco", "ar": "سالكو السعودية", "en": "SALCO Saudi"}, {"slug": "enjazco", "ar": "إنجازكو", "en": "Enjazco"}, {"slug": "ihsan", "ar": "جمعية إحسان", "en": "Ihsan Association"}, {"slug": "alamer", "ar": "شركة العامر", "en": "Al-Amer"}, {"slug": "almajal", "ar": "المجال العربي", "en": "Al-Majal Al-Arabi"}, {"slug": "aryash", "ar": "شركة أرياش", "en": "Ariash"}, {"slug": "alderi", "ar": "حمزة الديري للمقاولات", "en": "Hamza Al-Deri Construction"}], "sectors": {"poultry": {"ar": "حظائر الدواجن", "en": "Poultry houses"}, "warehouses": {"ar": "المستودعات والهناجر", "en": "Warehouses & hangars"}, "fencing": {"ar": "الشبك والسياجات", "en": "Fencing & chain-link"}, "canopies": {"ar": "المظلات والسواتر", "en": "Canopies & screens"}}, "projects": [{"n": 1, "id": "p01", "sector": "poultry", "scope_ar": "توريد وتركيب دواجن", "scope_en": "Poultry systems supply & installation", "client_ar": "شركة أرياش", "client_en": "Ariash", "city_ar": "شقراء", "city_en": "Shaqra"}, {"n": 2, "id": "p02", "sector": "warehouses", "scope_ar": "بناء وإنشاء مستودعات", "scope_en": "Warehouse construction", "client_ar": "شركة العامر", "client_en": "Al-Amer", "city_ar": "الأحساء", "city_en": "Al-Ahsa"}, {"n": 3, "id": "p03", "sector": "canopies", "scope_ar": "توريد وتركيب مظلات", "scope_en": "Canopies supply & installation", "client_ar": "مدارس الأنجال", "client_en": "Al-Anjal Schools", "city_ar": "الأحساء", "city_en": "Al-Ahsa"}, {"n": 4, "id": "p04", "sector": "warehouses", "scope_ar": "إنشاء مستودعات", "scope_en": "Warehouse construction", "client_ar": "أسواق عبدالله العثيم", "client_en": "Abdullah Al-Othaim Markets", "city_ar": "الأحساء", "city_en": "Al-Ahsa"}, {"n": 5, "id": "p05", "sector": "poultry", "scope_ar": "توريد وتركيب دواجن", "scope_en": "Poultry systems supply & installation", "client_ar": "شركة التنمية للدواجن", "client_en": "Al-Tanmiya Poultry", "city_ar": "المجمعة", "city_en": "Al-Majma'ah"}, {"n": 6, "id": "p06", "sector": "poultry", "scope_ar": "إنشاء حظائر دواجن", "scope_en": "Poultry house construction", "client_ar": "شركة غيث", "client_en": "Ghaith", "city_ar": "ساجر", "city_en": "Sajir"}, {"n": 7, "id": "p07", "sector": "poultry", "scope_ar": "بناء وتشييد حظائر دواجن", "scope_en": "Poultry house construction", "client_ar": "مؤسسة أجداد المجد", "client_en": "Ajdad Al-Majd Est.", "city_ar": "القصيم", "city_en": "Al-Qassim"}, {"n": 8, "id": "p08", "sector": "fencing", "scope_ar": "تركيب سياج شبيك — مشروع أرامكو السعودية", "scope_en": "Chain-link fencing — Saudi Aramco project", "client_ar": "شركة بتروجيت المصرية", "client_en": "Petrojet Egypt", "city_ar": "ينبع", "city_en": "Yanbu"}, {"n": 9, "id": "p09", "sector": "fencing", "scope_ar": "تركيب سياج شبيك — مشروع للحياة البرية", "scope_en": "Chain-link fencing — wildlife reserve project", "client_ar": "شركة حمزة الديري", "client_en": "Hamza Al-Deri", "city_ar": "الجبيلة", "city_en": "Al-Jubailah"}, {"n": 10, "id": "p10", "sector": "fencing", "scope_ar": "توريد وتركيب سياج شبيك", "scope_en": "Chain-link fencing supply & installation", "client_ar": "شركة نسما", "client_en": "Nesma", "city_ar": "الطائف", "city_en": "Taif"}, {"n": 11, "id": "p11", "sector": "poultry", "scope_ar": "بناء وتشييد حظائر دواجن بياض", "scope_en": "Layer poultry house construction", "client_ar": "شركة علي أحمد الغامدي", "client_en": "Ali Ahmed Al-Ghamdi", "city_ar": "جدة", "city_en": "Jeddah"}, {"n": 12, "id": "p12", "sector": "poultry", "scope_ar": "بناء وتشييد حظائر دواجن", "scope_en": "Poultry house construction", "client_ar": "شركة برقية الدواجن", "client_en": "Birqiya Poultry", "city_ar": "النعيرية", "city_en": "Nuayriyah"}, {"n": 13, "id": "p13", "sector": "poultry", "scope_ar": "بناء وتشييد حظائر دواجن", "scope_en": "Poultry house construction", "client_ar": "شركة مطلق بن راشد السبيعي", "client_en": "Mutlaq bin Rashed Al-Subaie", "city_ar": "الخرمة", "city_en": "Al-Khurmah"}, {"n": 14, "id": "p14", "sector": "poultry", "scope_ar": "توريد وإنشاء وتركيب دواجن", "scope_en": "Poultry supply, construction & installation", "client_ar": "جمعية إحسان", "client_en": "Ihsan Association", "city_ar": "الأفلاج", "city_en": "Al-Aflaj"}, {"n": 15, "id": "p15", "sector": "poultry", "scope_ar": "بناء وتشييد حظائر دواجن", "scope_en": "Poultry house construction", "client_ar": "شركة نسرين", "client_en": "Nesreen", "city_ar": "مكة المكرمة", "city_en": "Makkah"}, {"n": 16, "id": "p16", "sector": "poultry", "scope_ar": "بناء وتشييد حظائر دواجن", "scope_en": "Poultry house construction", "client_ar": "جمعية تربة", "client_en": "Turba Association", "city_ar": "القصيم", "city_en": "Al-Qassim"}, {"n": 17, "id": "p17", "sector": "poultry", "scope_ar": "بناء وتشييد حظائر دواجن", "scope_en": "Poultry house construction", "client_ar": "صقور العرب", "client_en": "Suqur Al-Arab", "city_ar": "حائل", "city_en": "Hail"}, {"n": 18, "id": "p18", "sector": "fencing", "scope_ar": "توريد وتركيب شبك — مشروع أرامكو السعودية", "scope_en": "Fencing supply & installation — Saudi Aramco project", "client_ar": "شركة نزاك", "client_en": "Nazak", "city_ar": "السليل", "city_en": "Al-Sulayyil"}, {"n": 19, "id": "p19", "sector": "fencing", "scope_ar": "توريد وتركيب سياج شبيك", "scope_en": "Chain-link fencing supply & installation", "client_ar": "الهيئة العامة لتحلية المياه", "client_en": "Saline Water Conversion Corp.", "city_ar": "الشقيق", "city_en": "Al-Shaqiq"}, {"n": 20, "id": "p20", "sector": "fencing", "scope_ar": "توريد وتركيب سياج شبيك — مشروع الحياة البرية", "scope_en": "Chain-link fencing — wildlife project", "client_ar": "شركة صدى للتكنولوجيا", "client_en": "Sada Technology", "city_ar": "نيوم", "city_en": "NEOM"}], "cases": [{"slug": "warehouses", "sector": "warehouses", "icon": "warehouse", "title_ar": "هناجر ومستودعات واسعة المساحات", "title_en": "Wide-span Hangars & Warehouses", "kicker_ar": "تسليم مفتاحي", "kicker_en": "Turnkey delivery", "lead_ar": "من الأساسات الخرسانية والجسور الأرضية، إلى الهيكل الحديدي والتغطيات والأرضيات الصناعية — رحلة تنفيذ متكاملة لمستودعات ومخازن تجارية بمساحات واسعة، نُسلّمها جاهزة للتشغيل.", "lead_en": "From concrete foundations and grade beams to the steel frame, cladding and industrial floors — an integrated delivery of large commercial warehouses, handed over ready for operation.", "scope_ar": ["أعمال الحفر والقواعد والأساسات", "الجسور الأرضية والأرضيات الخرسانية المسلحة", "تصنيع وتركيب الهيكل الحديدي والجملونات", "التغطيات المعزولة والأبواب والتهوية", "الأرضيات الصناعية والتسليم النهائي"], "scope_en": ["Excavation, footings and foundations", "Grade beams and reinforced concrete floors", "Steel frame and truss fabrication & erection", "Insulated cladding, doors and ventilation", "Industrial floors and final handover"], "clients_ar": ["مستودعات شركة العامر — الأحساء", "مستودعات أسواق عبدالله العثيم — الأحساء"], "clients_en": ["Al-Amer warehouses — Al-Ahsa", "Abdullah Al-Othaim Markets warehouses — Al-Ahsa"], "facts_ar": [["نوع التسليم", "مفتاحي"], ["القطاع", "مستودعات وهناجر"], ["الموقع", "الأحساء — المنطقة الشرقية"], ["نطاق العمل", "أساسات • هيكل • تغطية • تسليم"]], "facts_en": [["Delivery", "Turnkey"], ["Sector", "Warehouses & hangars"], ["Location", "Al-Ahsa — Eastern Province"], ["Scope", "Foundations • Steel • Cladding • Handover"]], "images": ["wh-frame-sunset", "wh-ready", "wh-wide", "wh-white-hall", "wh-frame-open", "wh-steel-night", "wh-cladding-red", "wh-louvers", "wh-canopy-road", "wh-interior-dark", "wh-decor-wall", "wh-silo"]}, {"slug": "poultry", "sector": "poultry", "icon": "poultry", "title_ar": "حظائر دواجن متكاملة التجهيز", "title_en": "Fully Equipped Poultry Houses", "kicker_ar": "تخصص دقيق", "kicker_en": "Specialist discipline", "lead_ar": "سلسلة مشاريع لإنشاء وترميم حظائر الدواجن لتربية اللاحم والبياض عبر مناطق المملكة، من شقراء وساجر إلى القصيم ومكة وحائل — منظومات متكاملة تشمل الإنشاء والتجهيز وأنظمة التهوية والتغذية والتبريد.", "lead_en": "A series of poultry-house construction and renovation projects for broiler and layer farms across the Kingdom — from Shaqra and Sajir to Al-Qassim, Makkah and Hail — with integrated construction, fit-out, ventilation, feeding and cooling systems.", "clients_ar": ["شركة أرياش — شقراء", "شركة التنمية للدواجن — المجمعة", "شركة غيث — ساجر", "مؤسسة أجداد المجد — القصيم", "علي أحمد الغامدي (بياض) — جدة"], "clients_en": ["Ariash — Shaqra", "Al-Tanmiya Poultry — Al-Majma'ah", "Ghaith — Sajir", "Ajdad Al-Majd — Al-Qassim", "Ali Ahmed Al-Ghamdi (layers) — Jeddah"], "scope_ar": ["أعمال الخرسانة والقواعد والهياكل", "تركيب الجملونات والتغطيات المعزولة", "أنظمة التهوية والتبريد والتغذية", "أعمال الترميم وإعادة التأهيل للحظائر القائمة", "التجهيز الكامل والتشغيل التجريبي"], "scope_en": ["Concrete, footings and structural works", "Truss erection and insulated cladding", "Ventilation, cooling and feeding systems", "Renovation and rehabilitation of existing houses", "Full fit-out and commissioning"], "facts_ar": [["القطاع", "حظائر دواجن"], ["النطاق الجغرافي", "8 مناطق — من الشرقية إلى مكة وحائل"], ["نوع المشاريع", "لاحم وبياض"], ["نطاق العمل", "إنشاء • ترميم • تجهيز"]], "facts_en": [["Sector", "Poultry houses"], ["Coverage", "8 regions — Eastern Province to Makkah & Hail"], ["Project type", "Broiler and layer"], ["Scope", "Construction • Renovation • Fit-out"]], "images": ["po-aerial", "po-lines", "po-rows", "po-row-aerial", "po-silo-house", "po-feeders", "po-inside-long", "po-inside-white", "po-frame", "po-feed-lines"]}, {"slug": "fencing", "sector": "fencing", "icon": "fence", "title_ar": "شبك وسياجات أمنية عالية المواصفات", "title_en": "High-spec Security Fencing Systems", "kicker_ar": "أنظمة تأمين محيطي", "kicker_en": "Perimeter security", "lead_ar": "توريد وتركيب سياج شبيك (Chain-Link) وأسلاك شائكة وأعمدة مجلفنة وبوابات أمنية — أنظمة تأمين محيطي نُفّذت في مشاريع أرامكو السعودية والهيئة العامة لتحلية المياه ونيوم ومشاريع الحياة البرية والبنية التحتية.", "lead_en": "Supply and installation of chain-link fencing, concertina wire, galvanised posts and security gates — perimeter-security systems delivered on Saudi Aramco, SWCC, NEOM, wildlife-reserve and infrastructure projects.", "clients_ar": ["ينبع — بتروجيت (مشروع أرامكو)", "السليل — نزاك (مشروع أرامكو)", "الشقيق — الهيئة العامة لتحلية المياه", "نيوم — صدى للتكنولوجيا", "الجبيلة — حمزة الديري", "الطائف — نسما"], "clients_en": ["Yanbu — Petrojet (Aramco project)", "Al-Sulayyil — Nazak (Aramco project)", "Al-Shaqiq — SWCC", "NEOM — Sada Technology", "Al-Jubailah — Hamza Al-Deri", "Taif — Nesma"], "scope_ar": ["سياج شبيك Chain-Link بأطوال وارتفاعات متنوعة", "أسلاك شائكة (Concertina) وأعمدة مجلفنة", "بوابات أمنية ومحطات دخول", "أعمال الحفر والتثبيت الخرساني للأعمدة", "الشد والمعايرة والتسليم للمشرف"], "scope_en": ["Chain-link fencing in varied lengths and heights", "Concertina wire and galvanised posts", "Security gates and access points", "Excavation and concrete post fixing", "Tensioning, alignment and supervisor handover"], "facts_ar": [["القطاع", "شبك وسياجات أمنية"], ["المواقع", "ينبع • السليل • الشقيق • نيوم • الجبيلة • الطائف"], ["جهات المشاريع", "أرامكو • تحلية المياه • نيوم"], ["نطاق العمل", "توريد • تركيب • تأمين محيطي"]], "facts_en": [["Sector", "Security fencing"], ["Sites", "Yanbu • Al-Sulayyil • Al-Shaqiq • NEOM • Al-Jubailah • Taif"], ["End clients", "Aramco • SWCC • NEOM"], ["Scope", "Supply • Installation • Perimeter security"]], "images": ["fe-barbed-long", "fe-industrial", "fe-green-mesh", "fe-chainlink", "fe-gate-night", "fe-corner", "fe-posts-line"]}, {"slug": "canopies", "sector": "canopies", "icon": "canopy", "title_ar": "مظلات وسواتر وأعمال مباني", "title_en": "Canopies, Screens & Building Works", "kicker_ar": "حلول تظليل معمارية", "kicker_en": "Architectural shading", "lead_ar": "توريد وتركيب مظلات وهياكل تظليل وسواتر معمارية للمنشآت التعليمية والخدمية، بتصاميم تجمع بين الحماية من الشمس والهوية المعمارية — إلى جانب أعمال تنفيذ المباني المتكاملة من الأساسات حتى التشطيبات.", "lead_en": "Supply and installation of canopies, shading structures and architectural screens for educational and service facilities — designs that combine solar protection with architectural identity — alongside integrated building works from foundations to finishing.", "clients_ar": ["مدارس الأنجال — الأحساء", "أعمال تنفيذ المباني ضمن منظومة المقاول الرئيسي"], "clients_en": ["Al-Anjal Schools — Al-Ahsa", "Building works within the main-contractor scope"], "scope_ar": ["تصميم وتنفيذ هياكل المظلات", "السواتر الحديدية والمعمارية", "أعمال العظم والخرسانة المسلحة", "التشطيبات المعمارية والتسليم", "التنسيق مع متطلبات الموقع وحركة المستخدمين"], "scope_en": ["Design and construction of canopy structures", "Steel and architectural screens", "Structural and reinforced concrete works", "Architectural finishing and handover", "Coordination with site and user circulation requirements"], "facts_ar": [["القطاع", "مظلات وسواتر"], ["الموقع", "الأحساء — المنطقة الشرقية"], ["نطاق العمل", "تصميم • تنفيذ • تشطيب"]], "facts_en": [["Sector", "Canopies & screens"], ["Location", "Al-Ahsa — Eastern Province"], ["Scope", "Design • Construction • Finishing"]], "images": ["wh-canopy-road", "wh-louvers", "wh-decor-wall", "wh-ready"]}], "gallery": [{"ar": "هيكل مستودع حديدي عند الغروب — تجميع الجملونات", "en": "Steel warehouse frame at dusk — truss assembly", "img": "wh-frame-sunset"}, {"ar": "صوامع تغذية ملحقة بحظيرة دواجن", "en": "Feed silos attached to a poultry house", "img": "po-silo-house"}, {"ar": "سياج شبيك أمني بأسلاك شائكة على امتداد الموقع", "en": "Long-run chain-link security fence with barbed wire", "img": "fe-barbed-long"}, {"ar": "مستودع بتكسية فاتحة وأبواب جاهز للتسليم", "en": "Completed warehouse with light cladding and roller doors", "img": "wh-ready"}, {"ar": "خطوط علافات وتمديدات تغذية داخل الحظيرة", "en": "Feeder lines and feed distribution inside a poultry house", "img": "po-feeders"}, {"ar": "شرائح تكسية اتجاهية على واجهة المبنى", "en": "Directional louver cladding on a building façade", "img": "wh-louvers"}, {"ar": "صف حظائر دواجن مكتمل التجهيز", "en": "Row of fully equipped poultry houses", "img": "po-lines"}, {"ar": "مستودع منفذ بتكسية بيضاء وجملون مائل", "en": "Finished warehouse with white cladding and pitched roof", "img": "wh-white-hall"}, {"ar": "مستودع على مساحة واسعة — واجهة أمامية", "en": "Wide-span warehouse — front elevation", "img": "wh-wide"}, {"ar": "هيكل حديدي مفتوح قبل تركيب التكسية", "en": "Open steel frame prior to cladding", "img": "wh-frame-open"}, {"ar": "تكسية حديدية خارجية بطبقة حماية حمراء", "en": "External metal cladding with protective coating", "img": "wh-cladding-red"}, {"ar": "سور تكسية معالجة بلمسات نباتية", "en": "Decorative cladded boundary wall with planting", "img": "wh-decor-wall"}, {"ar": "مظلات مدخل وممرات حركة داخل الحرم", "en": "Entrance canopies and internal circulation paths", "img": "wh-canopy-road"}, {"ar": "طريق تجميع داخلي داخل حرم المشروع", "en": "Internal site access road", "img": "wh-yard-road"}, {"ar": "تركيب الهيكل الحديدي ليلاً بالرافعة", "en": "Night-time steel erection with crane", "img": "wh-steel-night"}, {"ar": "أرضية صناعية مكتملة داخل مستودع", "en": "Finished industrial floor inside a warehouse", "img": "wh-interior-dark"}, {"ar": "مستودع قائم بجوار ساحة تجهيز", "en": "Warehouse building beside a site yard", "img": "wh-hall-row2"}, {"ar": "هيكل حديدي قيد التركيب على أرض الموقع", "en": "Steel frame under erection on site", "img": "wh-frame-raw"}, {"ar": "موقع التنفيذ أثناء تركيب الهيكل", "en": "Construction site during steel erection", "img": "wh-frame-site"}, {"ar": "أرض مستوية داخل حرم المشروع قرب منشأة", "en": "Levelled ground within the project plot", "img": "wh-silo"}, {"ar": "صومعة معدنية بجوار المنشأة", "en": "Steel silo beside the facility", "img": "wh-silo-stone"}, {"ar": "حرم مشروع بمظلات إنارة أثناء التجهيز", "en": "Project yard with lighting masts during preparation", "img": "wh-green-line"}, {"ar": "سياج حرم المشروع على حدود الموقع", "en": "Boundary fence along the site edge", "img": "wh-fence-post"}, {"ar": "مجمع حظائر دواجن — مسقط جوي", "en": "Poultry housing complex — aerial view", "img": "po-aerial"}, {"ar": "حظائر دواجن ممتدة على مساحة واسعة", "en": "Extended poultry houses across a wide site", "img": "po-aerial2"}, {"ar": "حظائر دواجن متجاورة بصوامع تغذية", "en": "Adjacent poultry houses with feed silos", "img": "po-rows"}, {"ar": "حظائر دواجن من الجو — صفوف منتظمة", "en": "Poultry houses from above — regular rows", "img": "po-row-aerial"}, {"ar": "واجهة حظائر دواجن بالصوامع", "en": "Poultry house elevation with silos", "img": "po-row-front"}, {"ar": "ممر خدمة بين صفوف الحظائر", "en": "Service alley between poultry house rows", "img": "po-side"}, {"ar": "ساحة مشروع حظائر الدواجن أثناء التنفيذ", "en": "Poultry project yard during construction", "img": "po-yard"}, {"ar": "حظيرة دواجن قيد التجهيز", "en": "Poultry house under fit-out", "img": "po-hall"}, {"ar": "حظائر دواجن بجوار حوض تجميع المياه", "en": "Poultry houses beside a water collection pond", "img": "po-pond"}, {"ar": "ممر داخلي بخطوط علافات على الجانبين", "en": "Interior aisle with feeder lines on both sides", "img": "po-inside-long"}, {"ar": "تمديدات تغذية وتهوية معلقة بالسقف", "en": "Suspended feed and ventilation lines", "img": "po-feed-lines"}, {"ar": "هيكل حظيرة دواجن من الداخل قبل التكسية", "en": "Poultry house interior structure prior to cladding", "img": "po-inside-frame"}, {"ar": "أرضية حظيرة بخطوط علافات حمراء", "en": "Poultry house floor with red feeder lines", "img": "po-inside-red"}, {"ar": "تجهيز أرضية الحظيرة قبل التركيب", "en": "Poultry house floor preparation", "img": "po-floor-prep"}, {"ar": "هيكل حظيرة دواجن أثناء التنفيذ", "en": "Poultry house frame during construction", "img": "po-frame"}, {"ar": "حظيرة مكتملة من الداخل", "en": "Completed poultry house interior", "img": "po-inside-white"}, {"ar": "سياج أمني محيطي بأعمدة مجلفنة", "en": "Perimeter security fence on galvanised posts", "img": "fe-barbed"}, {"ar": "شبيك أمني على أعمدة مجلفنة", "en": "Chain-link mesh on galvanised posts", "img": "fe-chainlink"}, {"ar": "زوايا وأعمدة السياج الأمني", "en": "Security fence corners and posts", "img": "fe-corner"}, {"ar": "بوابة شبيك أمني — إضاءة ليلية", "en": "Chain-link security gate — night lighting", "img": "fe-gate-night"}, {"ar": "شبيك أمني مكسو على منشأة", "en": "PVC-coated security mesh at a facility", "img": "fe-green-mesh"}, {"ar": "سياج منشأة صناعية بأسلاك شائكة", "en": "Industrial facility fence with barbed wire", "img": "fe-industrial"}, {"ar": "سياج شبيك في موقع صحراوي", "en": "Chain-link fence on a desert site", "img": "fe-mesh-desert"}, {"ar": "تأسيس أعمدة السياج على الأرض", "en": "Fence post installation on site", "img": "fe-posts-desert"}, {"ar": "تخطيط أعمدة السياج قبل شد الشبك", "en": "Fence post alignment prior to mesh tensioning", "img": "fe-posts-line"}, {"ar": "سياج على حرم الطريق", "en": "Roadside security fence", "img": "fe-roadside"}], "values": [{"n": "01", "ar": "الجودة", "en": "Quality", "desc_ar": "نحرص دائماً على تقديم خدماتنا بجودة هي مفتاحنا لتعزيز مصداقيتنا ومكانتنا لدى عملائنا، وتكوين علاقات طويلة الأمد معهم.", "desc_en": "We deliver every service to a standard of quality that underpins our credibility and standing with clients, and builds long-term relationships."}, {"n": "02", "ar": "الثقة", "en": "Trust", "desc_ar": "الثقة هي مفتاح تعزيز مصداقيتنا ومكانتنا لدى عملائنا، وبناء علاقات طويلة الأمد معهم على أساس من الالتزام.", "desc_en": "Trust is the key to our credibility and standing with clients — long-term relationships built on commitment."}, {"n": "03", "ar": "الاحترافية", "en": "Professionalism", "desc_ar": "نسعى دائماً لتقديم خدمات على مستوى عالٍ من الاحترافية والمهنية في كل تفاصيل التنفيذ.", "desc_en": "We pursue a high level of professionalism and technical rigour in every detail of execution."}, {"n": "04", "ar": "الشفافية", "en": "Transparency", "desc_ar": "نتسم بأعلى مستويات النزاهة والمصداقية والوضوح في تعاملاتنا مع عملائنا وشركائنا.", "desc_en": "The highest levels of integrity, credibility and clarity govern every dealing with our clients and partners."}], "hse": [{"ar": "تشجيع الأنشطة الآمنة في جميع أعمال المؤسسة.", "en": "Encouraging safe practice across all company activities."}, {"ar": "ترقية الموظفين الذين حصلوا على شهادات السلامة من العملاء.", "en": "Recognising employees who obtain client safety certifications."}, {"ar": "اعتماد تطوّر الأعمال الناجح على الأنشطة الآمنة، كونها عاملاً مهماً لمتطلبات العميل.", "en": "Safe operations are the basis of successful progress and a key client requirement."}, {"ar": "توفير التدريب المناسب وتطوير معارف ومهارات الصحة والسلامة البيئية لموظفينا.", "en": "Providing appropriate training and developing our teams' HSE knowledge and skills."}, {"ar": "توجيه جميع العاملين للإبلاغ عن أي أعمال غير آمنة للمشرف المباشر.", "en": "Directing all workers to report unsafe acts to their immediate supervisor."}, {"ar": "التأكد من السلامة قبل البدء في أي عمل.", "en": "Confirming safety before starting any task."}, {"ar": "لا يُحتسب التأخير في العمل بسبب مخاوف تتعلق بالسلامة.", "en": "No delay caused by safety concerns is held against the team."}], "org": {"ar": [{"role": "المدير العام", "en": "General Manager", "children": [{"role": "المدير التنفيذي", "en": "Executive Director", "children": [{"role": "إدارة المشاريع", "en": "Projects Management", "children": [{"role": "مشرف البناء", "en": "Construction Supervisor", "children": []}, {"role": "مشرف الصيانة", "en": "Maintenance Supervisor", "children": []}, {"role": "الأمن والسلامة", "en": "HSE", "children": []}]}, {"role": "الموارد البشرية", "en": "Human Resources", "children": [{"role": "علاقات الموظفين", "en": "Employee Relations", "children": []}, {"role": "التدريب والتأهيل", "en": "Training & Development", "children": []}]}, {"role": "الإدارة المالية", "en": "Finance", "children": [{"role": "الرواتب", "en": "Payroll", "children": []}, {"role": "الميزانية", "en": "Budget", "children": []}, {"role": "المدفوعات", "en": "Payments", "children": []}]}, {"role": "السكرتارية", "en": "Secretariat", "children": []}, {"role": "العلاقات العامة", "en": "Public Relations", "children": []}]}]}]}, "pages": {"home": {"ar": {"title": "ثبات الأمجاد للمقاولات العامة | مقاول رئيسي — هناجر ومستودعات وسياجات", "desc": "شركة ثبات الأمجاد للتجارة والمقاولات — مقاول رئيسي في الرياض يقدّم حلولاً إنشائية وهندسية متكاملة: الهناجر والمستودعات، حظائر الدواجن، الشبك والسياجات الأمنية، المظلات والسواتر، والهياكل المعدنية. عشرون مشروعاً منفذاً عبر مناطق المملكة."}, "en": {"title": "Thabat Al-Amjad Contracting | Hangars, Warehouses & Fencing — Riyadh", "desc": "Thabat Al-Amjad Trading & Contracting Co. — a Riyadh-based main contractor delivering hangars and warehouses, poultry houses, security fencing, canopies and steel structures. Twenty executed projects across the Kingdom of Saudi Arabia."}}, "about": {"ar": {"title": "من نحن | ثبات الأمجاد للمقاولات العامة", "desc": "تعرّف على شركة ثبات الأمجاد للمقاولات العامة: رؤيتنا ورسالتنا وقيمنا، وهيكلنا الإداري، وبيانات التسجيل الرسمية — خبرة ميدانية ورؤية هندسية وسجلّ إنجاز يمتد عبر مناطق المملكة."}, "en": {"title": "About Us | Thabat Al-Amjad Contracting", "desc": "Learn about Thabat Al-Amjad Contracting: our vision, mission and values, organisational structure and official registration details — field expertise and engineering vision across the Kingdom."}}, "services": {"ar": {"title": "خدماتنا وتخصصاتنا | ثبات الأمجاد للمقاولات العامة", "desc": "اثنا عشر قطاعاً تخصصياً تحت مظلة مقاول رئيسي واحد: تنفيذ المباني، الهناجر والمستودعات، الهياكل المعدنية، حظائر الدواجن، الشبك والسياجات الأمنية، المظلات، الطرق، البنية التحتية، والترميم."}, "en": {"title": "Services & Specialisations | Thabat Al-Amjad Contracting", "desc": "Twelve specialised sectors under one main contractor: building works, hangars and warehouses, steel structures, poultry houses, security fencing, canopies, roads, infrastructure and renovation."}}, "projects": {"ar": {"title": "مشاريعنا المنفذة | ثبات الأمجاد للمقاولات العامة", "desc": "سجل مشاريع شركة ثبات الأمجاد: عشرون مشروعاً منفذاً كمقاول رئيسي عبر أربعة عشر موقعاً في المملكة — مستودعات وهناجر، حظائر دواجن، شبك وسياجات أمنية، ومظلات."}, "en": {"title": "Executed Projects | Thabat Al-Amjad Contracting", "desc": "Thabat Al-Amjad project register: twenty executed projects as main contractor across fourteen locations in the Kingdom — warehouses and hangars, poultry houses, security fencing and canopies."}}, "quality": {"ar": {"title": "الجودة والسلامة | ثبات الأمجاد للمقاولات العامة", "desc": "سياسة الجودة وقواعد السلامة والصحة البيئية (HSE) في شركة ثبات الأمجاد: إجراءات موثّقة تُطبّق على جميع الفرق وفي كل موقع، مع هيكل إداري واضح وإشراف هندسي متخصص."}, "en": {"title": "Quality & Safety | Thabat Al-Amjad Contracting", "desc": "Quality policy and HSE rules at Thabat Al-Amjad: documented procedures applied across all teams and sites, supported by a clear organisational structure and specialist engineering supervision."}}, "contact": {"ar": {"title": "تواصل معنا | ثبات الأمجاد للمقاولات العامة", "desc": "تواصل مع شركة ثبات الأمجاد للمقاولات العامة في الرياض: أرقام الإدارة، البريد الإلكتروني، العنوان الوطني، ونموذج لطلب عرض سعر أو زيارة موقع."}, "en": {"title": "Contact Us | Thabat Al-Amjad Contracting", "desc": "Contact Thabat Al-Amjad Contracting in Riyadh: management phone numbers, email, national address, and a request form for quotations or site visits."}}, "gallery": {"ar": {"title": "معرض الأعمال الإنشائية | ثبات الأمجاد للمقاولات العامة", "desc": "معرض موثّق من مواقع تنفيذ شركة ثبات الأمجاد: الأساسات، الهياكل الخرسانية، المستودعات والهناجر، الهياكل الحديدية، التشطيبات والبنية التحتية."}, "en": {"title": "Construction Gallery | Thabat Al-Amjad Contracting", "desc": "A documented gallery from Thabat Al-Amjad sites: foundations, concrete frames, warehouses and hangars, steel structures, finishing and infrastructure."}}, "privacy": {"ar": {"title": "سياسة الخصوصية | ثبات الأمجاد للمقاولات العامة", "desc": "سياسة خصوصية موقع شركة ثبات الأمجاد للمقاولات العامة: البيانات المقدمة عبر النموذج، طريقة إرسالها، الغرض من استخدامها، ومدة الاحتفاظ بها."}, "en": {"title": "Privacy Policy | Thabat Al-Amjad Contracting", "desc": "Privacy policy for the Thabat Al-Amjad Contracting website: data submitted through the form, how it is delivered, its purpose of use, and retention."}}, "thanks": {"ar": {"title": "تم استلام طلبك | ثبات الأمجاد للمقاولات العامة", "desc": "تم تجهيز طلبك وإرساله. سيتواصل معك فريق شركة ثبات الأمجاد خلال 24 ساعة عمل."}, "en": {"title": "Request received | Thabat Al-Amjad Contracting", "desc": "Your request has been prepared. The Thabat Al-Amjad team will respond within 24 working hours."}}}, "settings": {"site_url": "", "analytics": "", "form_endpoint": "", "whatsapp": "966544262046", "maintenance": false, "notice_bar": {"enabled": false, "ar": "", "en": ""}, "show_quote_form": true}};
+
+/* ------------------------------------------------------------- state ---- */
+const S = { repo:'', token:'', sha:'', data:null, view:'dash', dirty:false };
+
+const $ = (s,c=document)=>c.querySelector(s);
+const $$ = (s,c=document)=>[...c.querySelectorAll(s)];
+const esc = v => String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+  .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const clone = o => JSON.parse(JSON.stringify(o));
+
+let toastTimer;
+function toast(msg, kind='ok'){
+  const t=document.createElement('div'); t.className='toast '+kind; t.textContent=msg;
+  document.body.appendChild(t);
+  setTimeout(()=>{t.style.opacity='0'; setTimeout(()=>t.remove(),300);}, 3600);
+}
+function setStatus(txt, cls=''){
+  const el=$('#status');
+  el.innerHTML = `<span class="dot ${cls}"></span> ${esc(txt)}`;
+}
+
+/* --------------------------------------------------------- github api --- */
+const API = 'https://api.github.com';
+const DB_PATH = 'admin/data/db.json';
+
+async function gh(path, opts={}){
+  const r = await fetch(API + path, {
+    ...opts,
+    headers: {
+      'Accept':'application/vnd.github+json',
+      'Authorization':'Bearer ' + S.token,
+      'X-GitHub-Api-Version':'2022-11-28',
+      ...(opts.headers||{})
+    }
+  });
+  if(!r.ok){
+    let m = r.status + ' ' + r.statusText;
+    try{ const j=await r.json(); if(j.message) m=j.message; }catch(e){}
+    throw new Error(m);
+  }
+  return r.status===204 ? {} : r.json();
+}
+
+async function loadDb(){
+  const j = await gh(`/repos/${S.repo}/contents/${DB_PATH}`);
+  S.sha = j.sha;
+  const raw = atob(j.content.replace(/\n/g,''));
+  const bytes = new Uint8Array([...raw].map(c=>c.charCodeAt(0)));
+  S.data = JSON.parse(new TextDecoder('utf-8').decode(bytes));
+  return S.data;
+}
+
+async function saveDb(message){
+  setStatus('جارٍ الحفظ…','busy');
+  const txt = JSON.stringify(S.data, null, 2);
+  const bytes = new TextEncoder().encode(txt);
+  let bin=''; bytes.forEach(b=>bin+=String.fromCharCode(b));
+  const b64 = btoa(bin);
+  try{
+    const j = await gh(`/repos/${S.repo}/contents/${DB_PATH}`, {
+      method:'PUT',
+      body: JSON.stringify({ message, content: b64, sha: S.sha })
+    });
+    S.sha = j.content.sha;
+    S.dirty = false;
+    setStatus('تم الحفظ — سيُنشر الموقع خلال دقيقة');
+    toast('تم الحفظ ✓ الموقع يُعاد نشره تلقائياً');
+    return true;
+  }catch(e){
+    setStatus('فشل الحفظ','bad');
+    toast('فشل الحفظ: '+e.message,'bad');
+    return false;
+  }
+}
+
+/* ---------------------------------------------------------------- views - */
+const VIEWS = {
+  dash:       ['نظرة عامة', renderDash],
+  services:   ['الخدمات', renderServices],
+  projects:   ['سجل المشاريع', renderProjects],
+  cases:      ['صفحات المشاريع', renderCases],
+  gallery:    ['معرض الأعمال', renderGallery],
+  clients:    ['العملاء والشعارات', renderClients],
+  about:      ['من نحن والقيم', renderAbout],
+  pages:      ['نصوص الصفحات و SEO', renderPages],
+  brand:      ['بيانات الشركة', renderBrand],
+  settings:   ['الإعدادات', renderSettings],
+  raw:        ['JSON الكامل', renderRaw],
+  'about-panel':['كيف تعمل اللوحة؟', renderHelp],
+};
+
+function go(v){
+  S.view = v;
+  $$('aside .nav').forEach(b=>b.classList.toggle('on', b.dataset.v===v));
+  $('#ttl').textContent = VIEWS[v][0];
+  VIEWS[v][1]();
+  window.scrollTo(0,0);
+}
+
+/* ------------------------------------------------------------- render --- */
+function renderDash(){
+  const d=S.data;
+  const n = k => (d[k]||[]).length;
+  $('#view').innerHTML = `
+    <div class="grid3" style="margin-bottom:16px">
+      ${[['المشاريع',n('projects')],['الخدمات',n('services')],['صفحات المشاريع',n('cases')]]
+        .map(([t,v])=>`<div class="card"><div class="card__b">
+          <div style="font-size:30px;font-weight:800;color:var(--ink);line-height:1.1">${v}</div>
+          <div style="font-size:12.5px;color:var(--muted)">${t}</div></div></div>`).join('')}
+    </div>
+    <div class="grid3" style="margin-bottom:16px">
+      ${[['صور المعرض',n('gallery')],['العملاء',n('clients')],['الشعارات',n('logos')]]
+        .map(([t,v])=>`<div class="card"><div class="card__b">
+          <div style="font-size:30px;font-weight:800;color:var(--ink);line-height:1.1">${v}</div>
+          <div style="font-size:12.5px;color:var(--muted)">${t}</div></div></div>`).join('')}
+    </div>
+    <div class="card"><div class="card__h"><h3>كيف تنشر تعديلك</h3></div><div class="card__b">
+      <p style="margin:0 0 10px">كل زر «حفظ» يُنشئ تعديلاً (commit) على المستودع، ثم يبني
+      GitHub Actions الموقع من جديد وينشره على الرابط العام خلال دقيقة تقريباً.</p>
+      <p style="margin:0;font-size:12.5px;color:var(--muted)">
+        المستودع: <b dir="ltr">${esc(S.repo)}</b> · الفرع: <b>main</b></p>
+    </div></div>`;
+}
+
+/* generic table editor */
+function tableEditor({title, key, cols, rowRender, onNew, editFn, newLabel}){
+  const items = S.data[key] || [];
+  $('#view').innerHTML = `
+    <div class="card">
+      <div class="card__h"><h3>${esc(title)} <span class="chip">${items.length}</span></h3>
+        <button class="btn btn--gold btn--sm" id="addNew">+ ${esc(newLabel||'إضافة')}</button></div>
+      <div style="overflow-x:auto">
+      ${items.length ? `<table><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}<th></th></tr></thead>
+        <tbody>${items.map((it,i)=>`<tr>${rowRender(it,i).map(c=>`<td>${c}</td>`).join('')}
+          <td style="text-align:end;white-space:nowrap">
+            <button class="btn btn--ghost btn--sm" data-up="${i}">↑</button>
+            <button class="btn btn--ghost btn--sm" data-down="${i}">↓</button>
+            <button class="btn btn--ghost btn--sm" data-edit="${i}">تعديل</button>
+            <button class="btn btn--bad btn--sm" data-del="${i}">حذف</button>
+          </td></tr>`).join('')}</tbody></table>`
+      : `<div style="padding:40px;text-align:center;color:var(--muted)">لا توجد عناصر بعد.</div>`}
+      </div>
+    </div>`;
+
+  $('#addNew').onclick = () => editFn(-1);
+  $$('[data-edit]').forEach(b=>b.onclick=()=>editFn(+b.dataset.edit));
+  $$('[data-up]').forEach(b=>b.onclick=()=>move(key,+b.dataset.up,-1));
+  $$('[data-down]').forEach(b=>b.onclick=()=>move(key,+b.dataset.down,1));
+  $$('[data-del]').forEach(b=>b.onclick=()=>del(key,+b.dataset.del));
+}
+
+async function move(key,i,dir){
+  const col=S.data[key], j=i+dir;
+  if(j<0||j>=col.length) return;
+  [col[i],col[j]]=[col[j],col[i]];
+  await saveDb(`reorder ${key}`);
+  go(S.view);
+}
+
+async function del(key,i){
+  if(!confirm('حذف هذا العنصر نهائياً؟')) return;
+  S.data[key].splice(i,1);
+  if(await saveDb(`delete ${key}`)) go(S.view);
+}
+
+function renderServices(){
+  tableEditor({
+    title:'الخدمات والقطاعات', key:'services', newLabel:'خدمة', cols:['#','عربي','English','المعرّف'],
+    rowRender:(s,i)=>[
+      `<span style="color:var(--gold);font-weight:600">${String(i+1).padStart(2,'0')}</span>`,
+      `<b>${esc(s.ar)}</b>`, `<span dir="ltr" style="color:var(--muted)">${esc(s.en)}</span>`,
+      `<span class="chip">${esc(s.id)}</span>`],
+    editFn: i => editFields('services', i, 'خدمة', [
+      ['ar','الاسم بالعربية','text'],['en','الاسم بالإنجليزية','text-ltr'],
+      ['id','المعرّف (رابط)','text-ltr'],['icon','الأيقونة','text-ltr'],
+      ['short_ar','الوصف المختصر','textarea'],['short_en','Short description','textarea-ltr'],
+      ['bullets_ar','نقاط (كل سطر نقطة)','lines'],['bullets_en','Bullets (one per line)','lines-ltr'],
+    ], {ar:'',en:'',id:'',icon:'building',short_ar:'',short_en:'',bullets_ar:[],bullets_en:[]})
+  });
+}
+
+function renderProjects(){
+  tableEditor({
+    title:'سجل المشاريع', key:'projects', newLabel:'مشروع', cols:['#','نطاق العمل','الجهة','الموقع'],
+    rowRender:(p,i)=>[
+      `<span style="color:var(--gold);font-weight:600">${String(p.n||i+1).padStart(2,'0')}</span>`,
+      `<b>${esc(p.scope_ar)}</b><br><span dir="ltr" style="font-size:11.5px;color:var(--muted)">${esc(p.scope_en)}</span>`,
+      `${esc(p.client_ar)}<br><span style="font-size:11.5px;color:var(--muted)">${esc(p.client_en)}</span>`,
+      `${esc(p.city_ar)}<br><span style="font-size:11.5px;color:var(--muted)">${esc(p.city_en)}</span>`],
+    editFn: i => editFields('projects', i, 'مشروع', [
+      ['n','الرقم','number'],['sector','القطاع','text-ltr'],
+      ['scope_ar','نطاق العمل (عربي)','text'],['scope_en','Scope (English)','text-ltr'],
+      ['client_ar','الجهة (عربي)','text'],['client_en','Client (English)','text-ltr'],
+      ['city_ar','الموقع (عربي)','text'],['city_en','Location (English)','text-ltr'],
+    ], {n:(S.data.projects||[]).length+1, sector:'poultry', scope_ar:'',scope_en:'',client_ar:'',client_en:'',city_ar:'',city_en:''})
+  });
+}
+
+function renderCases(){
+  const items=S.data.cases||[];
+  $('#view').innerHTML = `
+    <div class="card"><div class="card__h"><h3>صفحات تفاصيل المشاريع <span class="chip">${items.length}</span></h3></div>
+    <div style="overflow-x:auto"><table>
+      <thead><tr><th>الصورة</th><th>العنوان</th><th>الرابط</th><th>الصور</th><th></th></tr></thead>
+      <tbody>${items.map((c,i)=>`<tr>
+        <td>${c.images&&c.images[0]?`<img class="thumb" src="./assets/img/p/${esc(c.images[0])}.jpg" alt="">`:''}</td>
+        <td><b>${esc(c.title_ar)}</b><br><span dir="ltr" style="font-size:11.5px;color:var(--muted)">${esc(c.title_en)}</span></td>
+        <td><span class="chip">projects/${esc(c.slug)}.html</span></td>
+        <td><span class="chip">${(c.images||[]).length}</span></td>
+        <td style="text-align:end"><button class="btn btn--ghost btn--sm" data-edit="${i}">تعديل</button></td>
+      </tr>`).join('')}</tbody></table></div></div>`;
+  $$('[data-edit]').forEach(b=>b.onclick=()=>editCase(+b.dataset.edit));
+}
+
+function renderGallery(){
+  const g=S.data.gallery||[];
+  $('#view').innerHTML = `
+    <div class="card"><div class="card__h"><h3>معرض الأعمال <span class="chip">${g.length}</span></h3>
+      <span style="font-size:12px;color:var(--muted)">الترتيب هنا = ترتيب الظهور على الموقع</span></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;padding:16px">
+      ${g.map((x,i)=>`<div style="border:1px solid var(--line);border-radius:4px;overflow:hidden;position:relative">
+        <div style="position:absolute;top:6px;inset-inline-start:6px;background:rgba(0,26,79,.85);
+             color:var(--gold3);font-size:11px;padding:1px 7px;border-radius:3px">${i+1}</div>
+        <img src="./assets/img/p/${esc(x.img)}.jpg" alt="" loading="lazy"
+             style="width:100%;height:110px;object-fit:cover;display:block;background:var(--sand)">
+        <div style="padding:8px 10px">
+          <div style="font-size:12px;font-weight:600;line-height:1.5;margin-bottom:6px">${esc(x.ar)}</div>
+          <div style="display:flex;gap:4px;flex-wrap:wrap">
+            <button class="btn btn--ghost btn--sm" data-up="${i}">↑</button>
+            <button class="btn btn--ghost btn--sm" data-down="${i}">↓</button>
+            <button class="btn btn--ghost btn--sm" data-edit="${i}">تعديل</button>
+          </div>
+        </div></div>`).join('')}
+    </div></div>`;
+  $$('[data-edit]').forEach(b=>b.onclick=()=>editGalleryItem(+b.dataset.edit));
+  $$('[data-up]').forEach(b=>b.onclick=()=>move('gallery',+b.dataset.up,-1));
+  $$('[data-down]').forEach(b=>b.onclick=()=>move('gallery',+b.dataset.down,1));
+}
+
+function renderClients(){
+  const c=S.data.clients||[];
+  const l=S.data.logos||[];
+  $('#view').innerHTML = `
+    <div class="card"><div class="card__h"><h3>العملاء <span class="chip">${c.length}</span></h3></div>
+      <div style="overflow-x:auto"><table><thead><tr><th>#</th><th>عربي</th><th>English</th><th></th></tr></thead>
+      <tbody>${c.map((x,i)=>`<tr><td>${i+1}</td><td><b>${esc(x.ar)}</b></td>
+        <td dir="ltr" style="color:var(--muted)">${esc(x.en)}</td>
+        <td style="text-align:end"><button class="btn btn--ghost btn--sm" data-cedit="${i}">تعديل</button></td></tr>`).join('')}
+      </tbody></table></div></div>
+    <div class="card"><div class="card__h"><h3>شريط الشعارات <span class="chip">${l.length}</span></h3></div>
+      <div style="padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">
+      ${l.map((x,i)=>`<div style="border:1px solid var(--line);border-radius:4px;padding:8px;text-align:center">
+        <img src="./assets/img/clients/${esc(x.slug)}.png" alt="" style="max-width:100%;height:44px;object-fit:contain">
+        <div style="font-size:11.5px;margin-top:5px">${esc(x.ar)}</div></div>`).join('')}
+      </div></div>`;
+  $$('[data-cedit]').forEach(b=>b.onclick=()=>editFields('clients', +b.dataset.cedit, 'عميل',
+    [['ar','الاسم (عربي)','text'],['en','Name (English)','text-ltr'],['logo','ملف الشعار (اختياري)','text-ltr']],
+    {ar:'',en:'',logo:null}));
+}
+
+function renderAbout(){
+  $('#view').innerHTML = `<div id="abt"></div>`;
+  const host=$('#abt');
+  host.innerHTML = `
+    <div class="card"><div class="card__h"><h3>قيم الشركة <span class="chip">${(S.data.values||[]).length}</span></h3></div>
+      <div style="overflow-x:auto"><table><thead><tr><th>#</th><th>عربي</th><th>English</th><th></th></tr></thead>
+      <tbody>${(S.data.values||[]).map((v,i)=>`<tr><td>${esc(v.n)}</td><td><b>${esc(v.ar)}</b></td>
+        <td dir="ltr" style="color:var(--muted)">${esc(v.en)}</td>
+        <td style="text-align:end"><button class="btn btn--ghost btn--sm" data-ve="${i}">تعديل</button></td></tr>`).join('')}
+      </tbody></table></div></div>
+    <div class="card"><div class="card__h"><h3>قواعد السلامة <span class="chip">${(S.data.hse||[]).length}</span></h3></div>
+      <div style="overflow-x:auto"><table><thead><tr><th>#</th><th>عربي</th><th></th></tr></thead>
+      <tbody>${(S.data.hse||[]).map((h,i)=>`<tr><td>${i+1}</td><td>${esc(h.ar)}</td>
+        <td style="text-align:end"><button class="btn btn--ghost btn--sm" data-he="${i}">تعديل</button></td></tr>`).join('')}
+      </tbody></table></div></div>
+    <div class="card"><div class="card__h"><h3>الأرقام الرئيسية</h3></div>
+      <div style="overflow-x:auto"><table><thead><tr><th>القيمة</th><th>عربي</th><th></th></tr></thead>
+      <tbody>${(S.data.stats||[]).map((s,i)=>`<tr><td style="color:var(--gold);font-weight:600">${esc(s.value)}${esc(s.suffix||'')}</td>
+        <td>${esc(s.ar)}</td><td style="text-align:end"><button class="btn btn--ghost btn--sm" data-se="${i}">تعديل</button></td></tr>`).join('')}
+      </tbody></table></div></div>`;
+
+  $$('[data-ve]').forEach(b=>b.onclick=()=>editFields('values', +b.dataset.ve, 'قيمة',
+    [['n','الرقم','text-ltr'],['ar','العنوان (عربي)','text'],['en','Title (English)','text-ltr'],
+     ['desc_ar','الوصف','textarea'],['desc_en','Description','textarea-ltr']], {n:'',ar:'',en:'',desc_ar:'',desc_en:''}));
+  $$('[data-he]').forEach(b=>b.onclick=()=>editFields('hse', +b.dataset.he, 'قاعدة',
+    [['ar','النص (عربي)','textarea'],['en','Text (English)','textarea-ltr']], {ar:'',en:''}));
+  $$('[data-se]').forEach(b=>b.onclick=()=>editFields('stats', +b.dataset.se, 'رقم',
+    [['value','القيمة','number'],['suffix','لاحقة (+)','text-ltr'],['ar','الوصف','text'],['en','Label','text-ltr']],
+    {value:0,suffix:'+',ar:'',en:''}));
+}
+
+function renderPages(){
+  const pages = S.data.pages || {};
+  const keys = Object.keys(pages);
+  $('#view').innerHTML = `
+    <div class="card"><div class="card__b">
+      <div class="field" style="max-width:340px">
+        <label>اختر الصفحة</label>
+        <select id="pgSel">${keys.map(k=>`<option>${esc(k)}</option>`).join('')}</select>
+      </div>
+      <div id="pgForm"></div>
+    </div></div>`;
+  const draw = () => {
+    const k=$('#pgSel').value, p=pages[k]||{ar:{},en:{}};
+    $('#pgForm').innerHTML = `
+      <h3 style="font-size:13px;color:var(--gold);margin:14px 0 8px">العربية</h3>
+      <div class="field"><label>عنوان الصفحة (Title)</label><input id="tar" value="${esc(p.ar?.title||'')}"></div>
+      <div class="field"><label>الوصف (Description)</label><textarea id="dar">${esc(p.ar?.desc||'')}</textarea></div>
+      <h3 style="font-size:13px;color:var(--gold);margin:14px 0 8px">English</h3>
+      <div class="field"><label>Page title</label><input id="ten" dir="ltr" value="${esc(p.en?.title||'')}"></div>
+      <div class="field"><label>Meta description</label><textarea id="den" dir="ltr">${esc(p.en?.desc||'')}</textarea></div>
+      <button class="btn btn--gold" id="pgSave">حفظ هذه الصفحة</button>`;
+    $('#pgSave').onclick = async () => {
+      S.data.pages[k] = { ar:{title:$('#tar').value, desc:$('#dar').value},
+                          en:{title:$('#ten').value, desc:$('#den').value} };
+      await saveDb(`update SEO: ${k}`);
+    };
+  };
+  $('#pgSel').onchange = draw;
+  draw();
+}
+
+function renderBrand(){
+  const b=S.data.brand||{};
+  const F = (label,key,val,ltr) => `<div class="field"><label>${label}</label>
+    <input data-k="${key}" ${ltr?'dir="ltr"':''} value="${esc(val==null?'':val)}"></div>`;
+  $('#view').innerHTML = `<div class="card"><div class="card__b">
+    <div class="grid2">
+      ${F('الاسم التجاري (عربي)','ar',b.ar)}
+      ${F('الاسم التجاري (إنجليزي)','en',b.en,1)}
+      ${F('الاسم القانوني (عربي)','legal_ar',b.legal_ar)}
+      ${F('الاسم القانوني (إنجليزي)','legal_en',b.legal_en,1)}
+      ${F('البريد الإلكتروني','email',b.email,1)}
+      ${F('الرمز البريدي','postal',b.postal,1)}
+    </div>
+    <div class="field"><label>العنوان (عربي)</label><input data-k="address_ar" value="${esc(b.address_ar||'')}"></div>
+    <div class="field"><label>Address (English)</label><input data-k="address_en" dir="ltr" value="${esc(b.address_en||'')}"></div>
+    <div class="grid3">
+      ${F('السجل التجاري','cr',b.cr,1)}
+      ${F('الرقم الضريبي','vat',b.vat,1)}
+      ${F('رقم التسجيل الضريبي','tax_reg',b.tax_reg,1)}
+    </div>
+    <button class="btn btn--gold" id="bSave">حفظ بيانات الشركة</button>
+  </div></div>`;
+  $('#bSave').onclick = async () => {
+    $$('[data-k]').forEach(inp => { S.data.brand[inp.dataset.k] = inp.value; });
+    await saveDb('update company details');
+  };
+}
+
+function renderSettings(){
+  const s=S.data.settings||{};
+  $('#view').innerHTML = `<div class="card"><div class="card__b">
+    <div class="field"><label>رابط الموقع (Site URL)</label>
+      <input id="su" dir="ltr" value="${esc(s.site_url||'')}"
+             placeholder="https://username.github.io/thabat-alamjad">
+      <span class="help">يُستخدم في canonical وخريطة الموقع. على GitHub Pages يُضبط تلقائياً من سير العمل — اتركه فارغاً.</span></div>
+    <div class="field"><label>كود التحليلات (Google Analytics…)</label>
+      <textarea id="an" dir="ltr" rows="5">${esc(s.analytics||'')}</textarea></div>
+    <div class="field"><label>نص شريط التنبيه (عربي)</label>
+      <input id="nb" value="${esc(s.notice_bar?.ar||'')}"></div>
+    <label style="display:flex;align-items:center;gap:8px;margin:8px 0 16px">
+      <input type="checkbox" id="nbe" style="width:16px;height:16px" ${s.notice_bar?.enabled?'checked':''}>
+      <span style="font-size:13px">إظهار شريط التنبيه أعلى الموقع</span></label>
+    <button class="btn btn--gold" id="sSave">حفظ الإعدادات</button>
+  </div></div>`;
+  $('#sSave').onclick = async () => {
+    S.data.settings.site_url = $('#su').value.trim();
+    S.data.settings.analytics = $('#an').value;
+    S.data.settings.notice_bar = { enabled: $('#nbe').checked, ar: $('#nb').value,
+                                   en: s.notice_bar?.en || '' };
+    await saveDb('update settings');
+  };
+}
+
+function renderRaw(){
+  $('#view').innerHTML = `<div class="card"><div class="card__b">
+    <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px">
+      تعديل مباشر لملف البيانات. احرص على صحة JSON قبل الحفظ.</p>
+    <textarea id="raw" dir="ltr" style="min-height:440px;font-size:12px">${esc(JSON.stringify(S.data,null,2))}</textarea>
+    <div style="margin-top:10px"><button class="btn btn--gold" id="rSave">حفظ JSON</button></div>
+  </div></div>`;
+  $('#rSave').onclick = async () => {
+    try{ S.data = JSON.parse($('#raw').value); await saveDb('edit db.json directly'); }
+    catch(e){ toast('JSON غير صالح: '+e.message,'bad'); }
+  };
+}
+
+function renderHelp(){
+  $('#view').innerHTML = `<div class="card"><div class="card__b" style="line-height:2">
+    <h3 style="font-size:15px;margin-bottom:10px">كيف تعمل هذه اللوحة</h3>
+    <ol style="padding-inline-start:20px;margin:0 0 16px">
+      <li>تفتح هذه الصفحة من رابط الموقع المنشور — لا تحتاج خادماً ولا تثبيت أي شيء.</li>
+      <li>عند الاتصال يقرأ المتصفح ملف <code dir="ltr">admin/data/db.json</code> من مستودع GitHub عبر واجهته البرمجية.</li>
+      <li>كل «حفظ» يُنشئ تعديلاً (commit) في المستودع.</li>
+      <li>تلقائياً يشغّل GitHub Actions ملف <code dir="ltr">build/build.py</code>، فيعيد توليد الصفحات الـ28 من البيانات ويحدّث الموقع خلال دقيقة.</li>
+    </ol>
+    <h3 style="font-size:15px;margin-bottom:10px">الأمان</h3>
+    <p style="margin:0 0 14px">الرمز (token) يُحفظ في متصفحك فقط ولا يُرسل إلا إلى <code dir="ltr">api.github.com</code>.
+    استخدم <b>Fine-grained token</b> بصلاحية <code dir="ltr">Contents: Read and write</code> على مستودع واحد فقط،
+    واضبط له تاريخ انتهاء. لا تستخدم Classic token بصلاحيات كاملة.</p>
+    <h3 style="font-size:15px;margin-bottom:10px">لتغيير المحتوى للجميع</h3>
+    <p style="margin:0">أي تعديل يحفظه الفريق يظهر على الموقع بعد النشر التلقائي — لا حاجة لإعادة بناء يدوي.</p>
+  </div></div>`;
+}
+
+/* ---------------------------------------------------------- field editor - */
+function editFields(key, idx, label, spec, blank){
+  const isNew = idx < 0;
+  const item = isNew ? clone(blank) : clone(S.data[key][idx]);
+  openModal(isNew ? `${label} جديدة` : `تعديل ${label}`, spec.map(([k,lab,type])=>{
+    const v = item[k];
+    if(type==='textarea') return `<div class="field"><label>${lab}</label><textarea data-f="${k}">${esc(v||'')}</textarea></div>`;
+    if(type==='textarea-ltr') return `<div class="field"><label>${lab}</label><textarea data-f="${k}" dir="ltr">${esc(v||'')}</textarea></div>`;
+    if(type==='lines') return `<div class="field"><label>${lab} <span class="help">(سطر لكل عنصر)</span></label>
+      <textarea data-f="${k}" data-lines="1">${esc((v||[]).join('\n'))}</textarea></div>`;
+    if(type==='lines-ltr') return `<div class="field"><label>${lab} <span class="help">(one per line)</span></label>
+      <textarea data-f="${k}" data-lines="1" dir="ltr">${esc((v||[]).join('\n'))}</textarea></div>`;
+    if(type==='number') return `<div class="field"><label>${lab}</label><input type="number" data-f="${k}" value="${esc(v??'')}"></div>`;
+    if(type==='text-ltr') return `<div class="field"><label>${lab}</label><input dir="ltr" data-f="${k}" value="${esc(v??'')}"></div>`;
+    return `<div class="field"><label>${lab}</label><input data-f="${k}" value="${esc(v??'')}"></div>`;
+  }).join(''), async ()=>{
+    $$('[data-f]').forEach(el=>{
+      const k=el.dataset.f;
+      item[k] = el.dataset.lines
+        ? el.value.split('\n').map(x=>x.trim()).filter(Boolean)
+        : (el.type==='number' ? Number(el.value) : el.value);
+    });
+    if(isNew) S.data[key].push(item); else S.data[key][idx]=item;
+    return await saveDb(`update ${key}`);
+  });
+  void isNew;
+}
+
+function editGalleryItem(idx){
+  const isNew = idx < 0;
+  const g = isNew ? {img:'',ar:'',en:''} : clone(S.data.gallery[idx]);
+  openModal(isNew?'إضافة صورة':'تعديل وصف الصورة', `
+    <div class="field"><label>اسم الصورة / المسار</label>
+      <input id="gimg" dir="ltr" value="${esc(g.img)}" placeholder="wh-ready">
+      <span class="help">اسم الملف داخل <code dir="ltr">assets/img/p</code> بدون امتداد.</span></div>
+    <div class="field"><label>الوصف (عربي)</label><input id="gar" value="${esc(g.ar)}"></div>
+    <div class="field"><label>Caption (English)</label><input id="gen" dir="ltr" value="${esc(g.en)}"></div>
+    <div id="gprev" style="margin-top:8px"></div>`, async ()=>{
+      const img=$('#gimg').value.trim();
+      const item={img, ar:$('#gar').value, en:$('#gen').value};
+      if(isNew) S.data.gallery.push(item); else S.data.gallery[idx]=item;
+      return await saveDb(isNew?'add gallery image':'update gallery caption');
+    });
+  const prev=()=>{ const n=$('#gimg').value.trim();
+    $('#gprev').innerHTML = n?`<img src="./assets/img/p/${esc(n)}.jpg" style="max-width:220px;border-radius:4px"
+      onerror="this.style.display='none'">`:''; };
+  $('#gimg').addEventListener('input', prev); prev();
+}
+
+function editCase(idx){
+  const c = clone(S.data.cases[idx]);
+  openModal('تعديل: '+c.title_ar, `
+    <div class="field"><label>العنوان (عربي)</label><input id="c1" value="${esc(c.title_ar||'')}"></div>
+    <div class="field"><label>Title (English)</label><input id="c2" dir="ltr" value="${esc(c.title_en||'')}"></div>
+    <div class="field"><label>الملخص (عربي)</label><textarea id="c3">${esc(c.lead_ar||'')}</textarea></div>
+    <div class="field"><label>Lead (English)</label><textarea id="c4" dir="ltr">${esc(c.lead_en||'')}</textarea></div>
+    <div class="field"><label>صور المشروع <span class="help">(اسم لكل سطر، من assets/img/p)</span></label>
+      <textarea id="c5" dir="ltr">${esc((c.images||[]).join('\n'))}</textarea></div>`,
+    async ()=>{
+      c.title_ar=$('#c1').value; c.title_en=$('#c2').value;
+      c.lead_ar=$('#c3').value; c.lead_en=$('#c4').value;
+      c.images=$('#c5').value.split('\n').map(x=>x.trim()).filter(Boolean);
+      S.data.cases[idx]=c;
+      return await saveDb('update case page');
+    });
+}
+
+/* ---------------------------------------------------------------- modal -- */
+let modalSave=null;
+function openModal(title, body, onSave){
+  $('#mT').textContent=title; $('#mB').innerHTML=body;
+  $('#mF').innerHTML = `<button class="btn btn--ghost" data-x>إلغاء</button>
+    <button class="btn btn--gold" id="mSave">حفظ ونشر</button>`;
+  modalSave=onSave;
+  $('#modal').classList.add('on');
+  document.body.style.overflow='hidden';
+  $('#mSave').onclick=async()=>{
+    const btn=$('#mSave'); btn.disabled=true; btn.textContent='جارٍ الحفظ…';
+    const ok = await modalSave();
+    btn.disabled=false; btn.textContent='حفظ ونشر';
+    if(ok){ closeModal(); go(S.view); }
+  };
+}
+function closeModal(){
+  $('#modal').classList.remove('on');
+  document.body.style.overflow='';
+  modalSave=null;
+}
+document.addEventListener('click', e=>{ if(e.target.closest('[data-x]')) closeModal(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+
+/* ----------------------------------------------------------------- boot -- */
+async function connect(){
+  const repo=$('#gRepo').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\/$/,'');
+  const token=$('#gToken').value.trim();
+  const msg=$('#gMsg');
+  msg.className='msg'; msg.textContent='';
+  if(!repo.includes('/')||!token){
+    msg.className='msg bad on'; msg.textContent='أدخل المستودع بصيغة owner/repo والرمز.'; return;
+  }
+  $('#gGo').disabled=true; $('#gGo').textContent='جارٍ الاتصال…';
+  S.repo=repo; S.token=token;
+  try{
+    await loadDb();
+    localStorage.setItem('tam_repo', repo);
+    localStorage.setItem('tam_token', token);
+    $('#gate').style.display='none';
+    $('#shell').style.display='grid';
+    setStatus('متصل — '+repo);
+    go('dash');
+  }catch(e){
+    msg.className='msg bad on';
+    msg.textContent = 'فشل الاتصال: ' + e.message +
+      (e.message.includes('404')?' — تحقق من اسم المستودع ومن صلاحية Contents.':'');
+    $('#gGo').disabled=false; $('#gGo').textContent='اتصال';
+  }
+}
+
+$('#gGo').onclick = connect;
+$('#gToken').addEventListener('keydown', e=>{ if(e.key==='Enter') connect(); });
+$('#gRepo').addEventListener('keydown', e=>{ if(e.key==='Enter') connect(); });
+$('#disc').onclick = ()=>{ localStorage.removeItem('tam_token'); location.reload(); };
+
+$$('aside .nav').forEach(b=> b.onclick = ()=> go(b.dataset.v));
+
+/* restore saved connection */
+(function(){
+  const r=localStorage.getItem('tam_repo'), t=localStorage.getItem('tam_token');
+  if(r) $('#gRepo').value=r;
+  if(t) $('#gToken').value=t;
+})();
+
+/* if no saved data yet (opened from file://), fall back to the bundled seed */
+if(!S.data){ S.data = SEED; }
+window.addEventListener('beforeunload', e=>{
+  if(S.dirty){ e.preventDefault(); e.returnValue=''; }
+});
+</script>
+</body>
+</html>
