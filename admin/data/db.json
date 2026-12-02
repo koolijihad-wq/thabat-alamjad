@@ -1,0 +1,1575 @@
+{
+  "brand": {
+    "ar": "ثبات الأمجاد",
+    "en": "Thabat Al-Amjad",
+    "legal_ar": "شركة ثبات الأمجاد للتجارة والمقاولات",
+    "legal_en": "Thabat Al-Amjad Trading & Contracting Co.",
+    "short_ar": "ثبات الأمجاد للمقاولات العامة",
+    "short_en": "Thabat Al-Amjad Contracting",
+    "tagline_ar": "ثباتٌ يبني الأمجاد",
+    "tagline_en": "Stability That Builds Glory",
+    "email": "abwqaydalhatam@gmail.com",
+    "phone_gm": [
+      "0544262046",
+      "+966544262046"
+    ],
+    "phone_exec": [
+      "0557552062",
+      "+966557552062"
+    ],
+    "cr": "7052793150",
+    "cr_date_ar": "02/12/2025",
+    "vat": "3144525403",
+    "tax_reg": "314452540300003",
+    "vat_cert": "100251158288258",
+    "vat_cert_date_ar": "13/12/2025",
+    "address_ar": "الرياض — حي الدار البيضاء، طريق عرفات، مبنى 2733",
+    "address_en": "Riyadh — Al-Dar Al-Baida District, Arafat Branch Rd, Building 2733",
+    "postal": "14517",
+    "short_address": "R M D B 2 7 3 3",
+    "secondary": "8460",
+    "city_ar": "الرياض",
+    "city_en": "Riyadh",
+    "country_ar": "المملكة العربية السعودية",
+    "country_en": "Kingdom of Saudi Arabia",
+    "gm_ar": "م. أبو سلطان",
+    "gm_en": "Eng. Abu Sultan",
+    "exec_ar": "م. أبو قايد",
+    "exec_en": "Eng. Abu Qaid"
+  },
+  "stats": [
+    {
+      "value": 20,
+      "suffix": "",
+      "ar": "مشروعاً منفذاً",
+      "en": "Executed projects"
+    },
+    {
+      "value": 12,
+      "suffix": "",
+      "ar": "قطاعاً تخصصياً",
+      "en": "Specialised sectors"
+    },
+    {
+      "value": 14,
+      "suffix": "",
+      "ar": "موقعاً جغرافياً",
+      "en": "Locations across KSA"
+    },
+    {
+      "value": 20,
+      "suffix": "",
+      "ar": "عميلاً استراتيجياً",
+      "en": "Strategic clients"
+    }
+  ],
+  "services": [
+    {
+      "id": "buildings",
+      "icon": "building",
+      "ar": "أعمال تنفيذ المباني",
+      "en": "Building Construction",
+      "short_ar": "تنفيذ المباني السكنية والتجارية والإدارية من العظم حتى التسليم — خرسانة مسلحة، بلوك، وتشطيبات كاملة.",
+      "short_en": "Residential, commercial and administrative buildings delivered from structure to handover — reinforced concrete, blockwork and full finishing.",
+      "bullets_ar": [
+        "أعمال العظم والخرسانة المسلحة",
+        "جدران البلوك والقواطع",
+        "التشطيبات المعمارية الكاملة",
+        "الإشراف الهندسي وإدارة الموقع"
+      ],
+      "bullets_en": [
+        "Structural & reinforced concrete works",
+        "Blockwork and partitions",
+        "Complete architectural finishing",
+        "Engineering supervision and site management"
+      ]
+    },
+    {
+      "id": "hangars",
+      "icon": "warehouse",
+      "ar": "الهناجر والمستودعات",
+      "en": "Hangars & Warehouses",
+      "short_ar": "تصميم وإنشاء هناجر ومستودعات واسعة المساحات بهياكل معدنية وصفائح معزولة وأرضيات صناعية.",
+      "short_en": "Design and construction of wide-span hangars and warehouses with steel frames, insulated panels and industrial floors.",
+      "bullets_ar": [
+        "أساسات وجسور أرضية وأرضيات خرسانية",
+        "هياكل معدنية واسعة البحر (Large Span)",
+        "تغطيات معزولة وأبواب وتهوية وإنارة",
+        "تسليم مفتاحي بمرحلة واحدة"
+      ],
+      "bullets_en": [
+        "Foundations, grade beams and concrete floors",
+        "Large-span steel frames",
+        "Insulated cladding, doors, ventilation and lighting",
+        "Single-contract turnkey delivery"
+      ]
+    },
+    {
+      "id": "steel",
+      "icon": "steel",
+      "ar": "الهيكل الحديدي للمنشآت",
+      "en": "Steel Structures",
+      "short_ar": "تصنيع وتوريد وتركيب الهياكل المعدنية والجملونات والجسور الحديدية للمنشآت الصناعية.",
+      "short_en": "Fabrication, supply and erection of steel frames, trusses and girders for industrial facilities.",
+      "bullets_ar": [
+        "تصنيع الجملونات والقوائم المعدنية",
+        "تجميع وتركيب وربط الهياكل ميدانياً",
+        "أعمال اللحام والتقويات وضبط الميول",
+        "اختبار وصلات اللحام قبل التغطية"
+      ],
+      "bullets_en": [
+        "Fabrication of trusses and steel columns",
+        "Site assembly, erection and bolting",
+        "Welding, bracing and alignment control",
+        "Weld inspection before cladding"
+      ]
+    },
+    {
+      "id": "industrial",
+      "icon": "industrial",
+      "ar": "الأعمال الصناعية والمنشآت المتخصصة",
+      "en": "Industrial Works",
+      "short_ar": "منشآت صناعية متخصصة وورش إنتاج وأرضيات صناعية عالية التحمل.",
+      "short_en": "Specialised industrial facilities, production workshops and heavy-duty industrial floors.",
+      "bullets_ar": [
+        "منشآت وورش إنتاج متخصصة",
+        "أرضيات صناعية مصقولة عالية التحمل",
+        "قواعد ومراسٍ للمعدات والآلات",
+        "أعمال حماية وتهوية بيئة العمل"
+      ],
+      "bullets_en": [
+        "Specialised facilities and production workshops",
+        "Polished heavy-duty industrial floors",
+        "Equipment and machinery bases",
+        "Workplace protection and ventilation works"
+      ]
+    },
+    {
+      "id": "mep",
+      "icon": "mep",
+      "ar": "الأعمال الكهربائية والميكانيكية",
+      "en": "MEP Works",
+      "short_ar": "تمديدات كهربائية وميكانيكية ولوحات وإنارة وتمديدات مكافحة حريق وتهوية.",
+      "short_en": "Electrical and mechanical installations, panels, lighting, fire-fighting and ventilation systems.",
+      "bullets_ar": [
+        "تمديدات كهربائية ولوحات توزيع",
+        "إنارة داخلية وخارجية",
+        "تمديدات مكافحة الحريق والتهوية",
+        "أعمال صحية وميكانيكية"
+      ],
+      "bullets_en": [
+        "Electrical installations and distribution panels",
+        "Internal and external lighting",
+        "Fire-fighting and ventilation systems",
+        "Plumbing and mechanical works"
+      ]
+    },
+    {
+      "id": "finishing",
+      "icon": "finishing",
+      "ar": "أعمال التشطيبات المعمارية",
+      "en": "Architectural Finishing",
+      "short_ar": "تشطيبات داخلية وخارجية وواجهات وبلاط وأسقف ودهانات بمستوى تسليم المفتاح.",
+      "short_en": "Interior and exterior finishing, façades, tiling, ceilings and paint at turnkey level.",
+      "bullets_ar": [
+        "تشطيبات داخلية وخارجية",
+        "واجهات وأسقف وبلاط ودهانات",
+        "أعمال الألمنيوم والزجاج",
+        "تسليم المفتاح والتسليم المرحلي"
+      ],
+      "bullets_en": [
+        "Interior and exterior finishing",
+        "Façades, ceilings, tiling and paints",
+        "Aluminium and glazing works",
+        "Turnkey and phased handover"
+      ]
+    },
+    {
+      "id": "poultry",
+      "icon": "poultry",
+      "ar": "حظائر الدواجن",
+      "en": "Poultry Houses",
+      "short_ar": "تنفيذ كامل وإنشاء متخصص لحظائر الدواجن — تربية لاحم وبياض بمعدات متكاملة.",
+      "short_en": "Full-scope construction and specialised fit-out of poultry houses — broiler and layer — with integrated equipment.",
+      "bullets_ar": [
+        "إنشاء وترميم حظائر اللاحم والبياض",
+        "توريد وتركيب أنظمة الدواجن المتكاملة",
+        "أعمال الخرسانة والهياكل والتغطيات",
+        "أنظمة التهوية والتغذية والتبريد"
+      ],
+      "bullets_en": [
+        "Construction and renovation of broiler and layer houses",
+        "Supply and installation of integrated poultry systems",
+        "Concrete, structure and cladding works",
+        "Ventilation, feeding and cooling systems"
+      ]
+    },
+    {
+      "id": "fencing",
+      "icon": "fence",
+      "ar": "الشبك والسياجات الأمنية",
+      "en": "Security Fencing",
+      "short_ar": "توريد وتركيب السياجات الأمنية وشبك الشينكو والأسلاك الشائكة والبوابات.",
+      "short_en": "Supply and installation of security fences, chain-link, barbed wire and gates.",
+      "bullets_ar": [
+        "سياج شبيك Chain-Link",
+        "أسلاك شائكة وأعمدة مجلفنة",
+        "بوابات أمنية ومحطات دخول",
+        "تنفيذ لمشاريع النفط والبنية التحتية"
+      ],
+      "bullets_en": [
+        "Chain-link fencing systems",
+        "Concertina wire and galvanised posts",
+        "Security gates and access points",
+        "Delivery for oil-sector and infrastructure projects"
+      ]
+    },
+    {
+      "id": "canopies",
+      "icon": "canopy",
+      "ar": "المظلات والسواتر",
+      "en": "Canopies & Screens",
+      "short_ar": "مظلات سيارات ومدارس وسواتر حديدية وخشبية بتصاميم هندسية متينة.",
+      "short_en": "Car-park and school canopies, steel and timber screens with robust engineered detailing.",
+      "bullets_ar": [
+        "مظلات مواقف ومدارس ومنشآت",
+        "سواتر حديدية وخشبية",
+        "هياكل تظليل معمارية",
+        "تركيب ومعالجة سطحية متينة"
+      ],
+      "bullets_en": [
+        "Car-park, school and facility canopies",
+        "Steel and timber screens",
+        "Architectural shading structures",
+        "Durable finishes and surface protection"
+      ]
+    },
+    {
+      "id": "roads",
+      "icon": "road",
+      "ar": "أعمال الطرق والأسفلت",
+      "en": "Roads & Asphalt",
+      "short_ar": "سفلت الطرق الداخلية والأرصفة والبردورات وأعمال التسوية والدمك للطرق الخدمية.",
+      "short_en": "Asphalt for internal roads, sidewalks, kerbs, grading and compaction for service roads.",
+      "bullets_ar": [
+        "سفلت الطرق الداخلية والخدمية",
+        "أرصفة وبردورات",
+        "أعمال التسوية والدمك",
+        "العلامات والسلامة المرورية"
+      ],
+      "bullets_en": [
+        "Internal and service-road asphalt",
+        "Sidewalks and kerbs",
+        "Grading and compaction",
+        "Road markings and traffic safety"
+      ]
+    },
+    {
+      "id": "infrastructure",
+      "icon": "infra",
+      "ar": "أعمال البنية التحتية",
+      "en": "Infrastructure & Utilities",
+      "short_ar": "حفر وتمديد شبكات المياه والصرف والكهرباء وغرف التفتيش والردم المدك.",
+      "short_en": "Excavation and installation of water, drainage and electrical networks, inspection chambers and compacted backfill.",
+      "bullets_ar": [
+        "حفر وتمديد شبكات المياه والصرف",
+        "غرف التفتيش والمناهل",
+        "تمديدات كهرباء واتصالات أرضية",
+        "الردم المدك والاختبارات"
+      ],
+      "bullets_en": [
+        "Excavation and utility network installation",
+        "Inspection chambers and manholes",
+        "Underground power and telecom ducts",
+        "Compacted backfill and testing"
+      ]
+    },
+    {
+      "id": "renovation",
+      "icon": "renovation",
+      "ar": "أعمال الترميم والتدعيم",
+      "en": "Renovation & Strengthening",
+      "short_ar": "ترميم المنشآت القائمة وتدعيم الهياكل وإعادة تأهيل المباني والمرافق.",
+      "short_en": "Renovation of existing facilities, structural strengthening and rehabilitation of buildings and utilities.",
+      "bullets_ar": [
+        "ترميم المنشآت القائمة",
+        "تدعيم الهياكل الخرسانية والمعدنية",
+        "إعادة تأهيل المباني والمرافق",
+        "معالجات إنشائية وفق الكود"
+      ],
+      "bullets_en": [
+        "Renovation of existing facilities",
+        "Strengthening concrete and steel structures",
+        "Rehabilitation of buildings and utilities",
+        "Code-compliant structural treatments"
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "ar": "شركة سالكو السعودية",
+      "en": "SALCO Saudi",
+      "logo": null
+    },
+    {
+      "ar": "شركة المجال العربي",
+      "en": "Al-Majal Al-Arabi Group",
+      "logo": "almajal"
+    },
+    {
+      "ar": "شركة إنجازكو",
+      "en": "Enjazco",
+      "logo": "enjazco"
+    },
+    {
+      "ar": "شركة العيوني",
+      "en": "Al-Ayuni",
+      "logo": null
+    },
+    {
+      "ar": "شركة فيصل العلوي",
+      "en": "Faisal Al-Alawi",
+      "logo": null
+    },
+    {
+      "ar": "شركة نسما",
+      "en": "Nesma & Partners",
+      "logo": "nesma"
+    },
+    {
+      "ar": "شركة حمزة الديري للمقاولات",
+      "en": "Hamza M. Al-Deri Construction",
+      "logo": "alderi"
+    },
+    {
+      "ar": "شركة المردوف",
+      "en": "Al-Mardouf",
+      "logo": null
+    },
+    {
+      "ar": "صندوق التنمية الزراعية",
+      "en": "Agricultural Development Fund",
+      "logo": null
+    },
+    {
+      "ar": "شركة نزاك",
+      "en": "Nazak",
+      "logo": null
+    },
+    {
+      "ar": "شركة بتروجيت المصرية",
+      "en": "Petrojet Egypt",
+      "logo": "petrojet"
+    },
+    {
+      "ar": "جمعية إحسان",
+      "en": "Ihsan Association",
+      "logo": "ihsan"
+    },
+    {
+      "ar": "جمعية التربة",
+      "en": "Turba Association",
+      "logo": null
+    },
+    {
+      "ar": "شركة صقور العرب",
+      "en": "Suqur Al-Arab",
+      "logo": null
+    },
+    {
+      "ar": "شركة نسرين",
+      "en": "Nesreen",
+      "logo": null
+    },
+    {
+      "ar": "شركة غيث",
+      "en": "Ghaith",
+      "logo": null
+    },
+    {
+      "ar": "شركة أرياش",
+      "en": "Ariash",
+      "logo": "aryash"
+    },
+    {
+      "ar": "شركة العامر",
+      "en": "Al-Amer",
+      "logo": "alamer"
+    },
+    {
+      "ar": "مؤسسة أجداد المجد",
+      "en": "Ajdad Al-Majd",
+      "logo": null
+    },
+    {
+      "ar": "شركة الصميت",
+      "en": "Al-Sumait",
+      "logo": null
+    }
+  ],
+  "logos": [
+    {
+      "slug": "aramco",
+      "ar": "أرامكو السعودية",
+      "en": "Saudi Aramco"
+    },
+    {
+      "slug": "neom",
+      "ar": "نيوم",
+      "en": "NEOM"
+    },
+    {
+      "slug": "othaim",
+      "ar": "أسواق عبدالله العثيم",
+      "en": "Abdullah Al-Othaim Markets"
+    },
+    {
+      "slug": "nesma",
+      "ar": "نسما وشركاؤها",
+      "en": "Nesma & Partners"
+    },
+    {
+      "slug": "petrojet",
+      "ar": "بتروجيت المصرية",
+      "en": "Petrojet Egypt"
+    },
+    {
+      "slug": "salco",
+      "ar": "سالكو السعودية",
+      "en": "SALCO Saudi"
+    },
+    {
+      "slug": "enjazco",
+      "ar": "إنجازكو",
+      "en": "Enjazco"
+    },
+    {
+      "slug": "ihsan",
+      "ar": "جمعية إحسان",
+      "en": "Ihsan Association"
+    },
+    {
+      "slug": "alamer",
+      "ar": "شركة العامر",
+      "en": "Al-Amer"
+    },
+    {
+      "slug": "almajal",
+      "ar": "المجال العربي",
+      "en": "Al-Majal Al-Arabi"
+    },
+    {
+      "slug": "aryash",
+      "ar": "شركة أرياش",
+      "en": "Ariash"
+    },
+    {
+      "slug": "alderi",
+      "ar": "حمزة الديري للمقاولات",
+      "en": "Hamza Al-Deri Construction"
+    }
+  ],
+  "sectors": {
+    "poultry": {
+      "ar": "حظائر الدواجن",
+      "en": "Poultry houses"
+    },
+    "warehouses": {
+      "ar": "المستودعات والهناجر",
+      "en": "Warehouses & hangars"
+    },
+    "fencing": {
+      "ar": "الشبك والسياجات",
+      "en": "Fencing & chain-link"
+    },
+    "canopies": {
+      "ar": "المظلات والسواتر",
+      "en": "Canopies & screens"
+    }
+  },
+  "projects": [
+    {
+      "n": 1,
+      "id": "p01",
+      "sector": "poultry",
+      "scope_ar": "توريد وتركيب دواجن",
+      "scope_en": "Poultry systems supply & installation",
+      "client_ar": "شركة أرياش",
+      "client_en": "Ariash",
+      "city_ar": "شقراء",
+      "city_en": "Shaqra"
+    },
+    {
+      "n": 2,
+      "id": "p02",
+      "sector": "warehouses",
+      "scope_ar": "بناء وإنشاء مستودعات",
+      "scope_en": "Warehouse construction",
+      "client_ar": "شركة العامر",
+      "client_en": "Al-Amer",
+      "city_ar": "الأحساء",
+      "city_en": "Al-Ahsa"
+    },
+    {
+      "n": 3,
+      "id": "p03",
+      "sector": "canopies",
+      "scope_ar": "توريد وتركيب مظلات",
+      "scope_en": "Canopies supply & installation",
+      "client_ar": "مدارس الأنجال",
+      "client_en": "Al-Anjal Schools",
+      "city_ar": "الأحساء",
+      "city_en": "Al-Ahsa"
+    },
+    {
+      "n": 4,
+      "id": "p04",
+      "sector": "warehouses",
+      "scope_ar": "إنشاء مستودعات",
+      "scope_en": "Warehouse construction",
+      "client_ar": "أسواق عبدالله العثيم",
+      "client_en": "Abdullah Al-Othaim Markets",
+      "city_ar": "الأحساء",
+      "city_en": "Al-Ahsa"
+    },
+    {
+      "n": 5,
+      "id": "p05",
+      "sector": "poultry",
+      "scope_ar": "توريد وتركيب دواجن",
+      "scope_en": "Poultry systems supply & installation",
+      "client_ar": "شركة التنمية للدواجن",
+      "client_en": "Al-Tanmiya Poultry",
+      "city_ar": "المجمعة",
+      "city_en": "Al-Majma'ah"
+    },
+    {
+      "n": 6,
+      "id": "p06",
+      "sector": "poultry",
+      "scope_ar": "إنشاء حظائر دواجن",
+      "scope_en": "Poultry house construction",
+      "client_ar": "شركة غيث",
+      "client_en": "Ghaith",
+      "city_ar": "ساجر",
+      "city_en": "Sajir"
+    },
+    {
+      "n": 7,
+      "id": "p07",
+      "sector": "poultry",
+      "scope_ar": "بناء وتشييد حظائر دواجن",
+      "scope_en": "Poultry house construction",
+      "client_ar": "مؤسسة أجداد المجد",
+      "client_en": "Ajdad Al-Majd Est.",
+      "city_ar": "القصيم",
+      "city_en": "Al-Qassim"
+    },
+    {
+      "n": 8,
+      "id": "p08",
+      "sector": "fencing",
+      "scope_ar": "تركيب سياج شبيك — مشروع أرامكو السعودية",
+      "scope_en": "Chain-link fencing — Saudi Aramco project",
+      "client_ar": "شركة بتروجيت المصرية",
+      "client_en": "Petrojet Egypt",
+      "city_ar": "ينبع",
+      "city_en": "Yanbu"
+    },
+    {
+      "n": 9,
+      "id": "p09",
+      "sector": "fencing",
+      "scope_ar": "تركيب سياج شبيك — مشروع للحياة البرية",
+      "scope_en": "Chain-link fencing — wildlife reserve project",
+      "client_ar": "شركة حمزة الديري",
+      "client_en": "Hamza Al-Deri",
+      "city_ar": "الجبيلة",
+      "city_en": "Al-Jubailah"
+    },
+    {
+      "n": 10,
+      "id": "p10",
+      "sector": "fencing",
+      "scope_ar": "توريد وتركيب سياج شبيك",
+      "scope_en": "Chain-link fencing supply & installation",
+      "client_ar": "شركة نسما",
+      "client_en": "Nesma",
+      "city_ar": "الطائف",
+      "city_en": "Taif"
+    },
+    {
+      "n": 11,
+      "id": "p11",
+      "sector": "poultry",
+      "scope_ar": "بناء وتشييد حظائر دواجن بياض",
+      "scope_en": "Layer poultry house construction",
+      "client_ar": "شركة علي أحمد الغامدي",
+      "client_en": "Ali Ahmed Al-Ghamdi",
+      "city_ar": "جدة",
+      "city_en": "Jeddah"
+    },
+    {
+      "n": 12,
+      "id": "p12",
+      "sector": "poultry",
+      "scope_ar": "بناء وتشييد حظائر دواجن",
+      "scope_en": "Poultry house construction",
+      "client_ar": "شركة برقية الدواجن",
+      "client_en": "Birqiya Poultry",
+      "city_ar": "النعيرية",
+      "city_en": "Nuayriyah"
+    },
+    {
+      "n": 13,
+      "id": "p13",
+      "sector": "poultry",
+      "scope_ar": "بناء وتشييد حظائر دواجن",
+      "scope_en": "Poultry house construction",
+      "client_ar": "شركة مطلق بن راشد السبيعي",
+      "client_en": "Mutlaq bin Rashed Al-Subaie",
+      "city_ar": "الخرمة",
+      "city_en": "Al-Khurmah"
+    },
+    {
+      "n": 14,
+      "id": "p14",
+      "sector": "poultry",
+      "scope_ar": "توريد وإنشاء وتركيب دواجن",
+      "scope_en": "Poultry supply, construction & installation",
+      "client_ar": "جمعية إحسان",
+      "client_en": "Ihsan Association",
+      "city_ar": "الأفلاج",
+      "city_en": "Al-Aflaj"
+    },
+    {
+      "n": 15,
+      "id": "p15",
+      "sector": "poultry",
+      "scope_ar": "بناء وتشييد حظائر دواجن",
+      "scope_en": "Poultry house construction",
+      "client_ar": "شركة نسرين",
+      "client_en": "Nesreen",
+      "city_ar": "مكة المكرمة",
+      "city_en": "Makkah"
+    },
+    {
+      "n": 16,
+      "id": "p16",
+      "sector": "poultry",
+      "scope_ar": "بناء وتشييد حظائر دواجن",
+      "scope_en": "Poultry house construction",
+      "client_ar": "جمعية تربة",
+      "client_en": "Turba Association",
+      "city_ar": "القصيم",
+      "city_en": "Al-Qassim"
+    },
+    {
+      "n": 17,
+      "id": "p17",
+      "sector": "poultry",
+      "scope_ar": "بناء وتشييد حظائر دواجن",
+      "scope_en": "Poultry house construction",
+      "client_ar": "صقور العرب",
+      "client_en": "Suqur Al-Arab",
+      "city_ar": "حائل",
+      "city_en": "Hail"
+    },
+    {
+      "n": 18,
+      "id": "p18",
+      "sector": "fencing",
+      "scope_ar": "توريد وتركيب شبك — مشروع أرامكو السعودية",
+      "scope_en": "Fencing supply & installation — Saudi Aramco project",
+      "client_ar": "شركة نزاك",
+      "client_en": "Nazak",
+      "city_ar": "السليل",
+      "city_en": "Al-Sulayyil"
+    },
+    {
+      "n": 19,
+      "id": "p19",
+      "sector": "fencing",
+      "scope_ar": "توريد وتركيب سياج شبيك",
+      "scope_en": "Chain-link fencing supply & installation",
+      "client_ar": "الهيئة العامة لتحلية المياه",
+      "client_en": "Saline Water Conversion Corp.",
+      "city_ar": "الشقيق",
+      "city_en": "Al-Shaqiq"
+    },
+    {
+      "n": 20,
+      "id": "p20",
+      "sector": "fencing",
+      "scope_ar": "توريد وتركيب سياج شبيك — مشروع الحياة البرية",
+      "scope_en": "Chain-link fencing — wildlife project",
+      "client_ar": "شركة صدى للتكنولوجيا",
+      "client_en": "Sada Technology",
+      "city_ar": "نيوم",
+      "city_en": "NEOM"
+    }
+  ],
+  "cases": [
+    {
+      "slug": "warehouses",
+      "sector": "warehouses",
+      "icon": "warehouse",
+      "title_ar": "هناجر ومستودعات واسعة المساحات",
+      "title_en": "Wide-span Hangars & Warehouses",
+      "kicker_ar": "تسليم مفتاحي",
+      "kicker_en": "Turnkey delivery",
+      "lead_ar": "من الأساسات الخرسانية والجسور الأرضية، إلى الهيكل الحديدي والتغطيات والأرضيات الصناعية — رحلة تنفيذ متكاملة لمستودعات ومخازن تجارية بمساحات واسعة، نُسلّمها جاهزة للتشغيل.",
+      "lead_en": "From concrete foundations and grade beams to the steel frame, cladding and industrial floors — an integrated delivery of large commercial warehouses, handed over ready for operation.",
+      "scope_ar": [
+        "أعمال الحفر والقواعد والأساسات",
+        "الجسور الأرضية والأرضيات الخرسانية المسلحة",
+        "تصنيع وتركيب الهيكل الحديدي والجملونات",
+        "التغطيات المعزولة والأبواب والتهوية",
+        "الأرضيات الصناعية والتسليم النهائي"
+      ],
+      "scope_en": [
+        "Excavation, footings and foundations",
+        "Grade beams and reinforced concrete floors",
+        "Steel frame and truss fabrication & erection",
+        "Insulated cladding, doors and ventilation",
+        "Industrial floors and final handover"
+      ],
+      "clients_ar": [
+        "مستودعات شركة العامر — الأحساء",
+        "مستودعات أسواق عبدالله العثيم — الأحساء"
+      ],
+      "clients_en": [
+        "Al-Amer warehouses — Al-Ahsa",
+        "Abdullah Al-Othaim Markets warehouses — Al-Ahsa"
+      ],
+      "facts_ar": [
+        [
+          "نوع التسليم",
+          "مفتاحي"
+        ],
+        [
+          "القطاع",
+          "مستودعات وهناجر"
+        ],
+        [
+          "الموقع",
+          "الأحساء — المنطقة الشرقية"
+        ],
+        [
+          "نطاق العمل",
+          "أساسات • هيكل • تغطية • تسليم"
+        ]
+      ],
+      "facts_en": [
+        [
+          "Delivery",
+          "Turnkey"
+        ],
+        [
+          "Sector",
+          "Warehouses & hangars"
+        ],
+        [
+          "Location",
+          "Al-Ahsa — Eastern Province"
+        ],
+        [
+          "Scope",
+          "Foundations • Steel • Cladding • Handover"
+        ]
+      ],
+      "images": [
+        "wh-frame-sunset",
+        "wh-ready",
+        "wh-wide",
+        "wh-white-hall",
+        "wh-frame-open",
+        "wh-steel-night",
+        "wh-cladding-red",
+        "wh-louvers",
+        "wh-canopy-road",
+        "wh-interior-dark",
+        "wh-decor-wall",
+        "wh-silo"
+      ]
+    },
+    {
+      "slug": "poultry",
+      "sector": "poultry",
+      "icon": "poultry",
+      "title_ar": "حظائر دواجن متكاملة التجهيز",
+      "title_en": "Fully Equipped Poultry Houses",
+      "kicker_ar": "تخصص دقيق",
+      "kicker_en": "Specialist discipline",
+      "lead_ar": "سلسلة مشاريع لإنشاء وترميم حظائر الدواجن لتربية اللاحم والبياض عبر مناطق المملكة، من شقراء وساجر إلى القصيم ومكة وحائل — منظومات متكاملة تشمل الإنشاء والتجهيز وأنظمة التهوية والتغذية والتبريد.",
+      "lead_en": "A series of poultry-house construction and renovation projects for broiler and layer farms across the Kingdom — from Shaqra and Sajir to Al-Qassim, Makkah and Hail — with integrated construction, fit-out, ventilation, feeding and cooling systems.",
+      "clients_ar": [
+        "شركة أرياش — شقراء",
+        "شركة التنمية للدواجن — المجمعة",
+        "شركة غيث — ساجر",
+        "مؤسسة أجداد المجد — القصيم",
+        "علي أحمد الغامدي (بياض) — جدة"
+      ],
+      "clients_en": [
+        "Ariash — Shaqra",
+        "Al-Tanmiya Poultry — Al-Majma'ah",
+        "Ghaith — Sajir",
+        "Ajdad Al-Majd — Al-Qassim",
+        "Ali Ahmed Al-Ghamdi (layers) — Jeddah"
+      ],
+      "scope_ar": [
+        "أعمال الخرسانة والقواعد والهياكل",
+        "تركيب الجملونات والتغطيات المعزولة",
+        "أنظمة التهوية والتبريد والتغذية",
+        "أعمال الترميم وإعادة التأهيل للحظائر القائمة",
+        "التجهيز الكامل والتشغيل التجريبي"
+      ],
+      "scope_en": [
+        "Concrete, footings and structural works",
+        "Truss erection and insulated cladding",
+        "Ventilation, cooling and feeding systems",
+        "Renovation and rehabilitation of existing houses",
+        "Full fit-out and commissioning"
+      ],
+      "facts_ar": [
+        [
+          "القطاع",
+          "حظائر دواجن"
+        ],
+        [
+          "النطاق الجغرافي",
+          "8 مناطق — من الشرقية إلى مكة وحائل"
+        ],
+        [
+          "نوع المشاريع",
+          "لاحم وبياض"
+        ],
+        [
+          "نطاق العمل",
+          "إنشاء • ترميم • تجهيز"
+        ]
+      ],
+      "facts_en": [
+        [
+          "Sector",
+          "Poultry houses"
+        ],
+        [
+          "Coverage",
+          "8 regions — Eastern Province to Makkah & Hail"
+        ],
+        [
+          "Project type",
+          "Broiler and layer"
+        ],
+        [
+          "Scope",
+          "Construction • Renovation • Fit-out"
+        ]
+      ],
+      "images": [
+        "po-aerial",
+        "po-lines",
+        "po-rows",
+        "po-row-aerial",
+        "po-silo-house",
+        "po-feeders",
+        "po-inside-long",
+        "po-inside-white",
+        "po-frame",
+        "po-feed-lines"
+      ]
+    },
+    {
+      "slug": "fencing",
+      "sector": "fencing",
+      "icon": "fence",
+      "title_ar": "شبك وسياجات أمنية عالية المواصفات",
+      "title_en": "High-spec Security Fencing Systems",
+      "kicker_ar": "أنظمة تأمين محيطي",
+      "kicker_en": "Perimeter security",
+      "lead_ar": "توريد وتركيب سياج شبيك (Chain-Link) وأسلاك شائكة وأعمدة مجلفنة وبوابات أمنية — أنظمة تأمين محيطي نُفّذت في مشاريع أرامكو السعودية والهيئة العامة لتحلية المياه ونيوم ومشاريع الحياة البرية والبنية التحتية.",
+      "lead_en": "Supply and installation of chain-link fencing, concertina wire, galvanised posts and security gates — perimeter-security systems delivered on Saudi Aramco, SWCC, NEOM, wildlife-reserve and infrastructure projects.",
+      "clients_ar": [
+        "ينبع — بتروجيت (مشروع أرامكو)",
+        "السليل — نزاك (مشروع أرامكو)",
+        "الشقيق — الهيئة العامة لتحلية المياه",
+        "نيوم — صدى للتكنولوجيا",
+        "الجبيلة — حمزة الديري",
+        "الطائف — نسما"
+      ],
+      "clients_en": [
+        "Yanbu — Petrojet (Aramco project)",
+        "Al-Sulayyil — Nazak (Aramco project)",
+        "Al-Shaqiq — SWCC",
+        "NEOM — Sada Technology",
+        "Al-Jubailah — Hamza Al-Deri",
+        "Taif — Nesma"
+      ],
+      "scope_ar": [
+        "سياج شبيك Chain-Link بأطوال وارتفاعات متنوعة",
+        "أسلاك شائكة (Concertina) وأعمدة مجلفنة",
+        "بوابات أمنية ومحطات دخول",
+        "أعمال الحفر والتثبيت الخرساني للأعمدة",
+        "الشد والمعايرة والتسليم للمشرف"
+      ],
+      "scope_en": [
+        "Chain-link fencing in varied lengths and heights",
+        "Concertina wire and galvanised posts",
+        "Security gates and access points",
+        "Excavation and concrete post fixing",
+        "Tensioning, alignment and supervisor handover"
+      ],
+      "facts_ar": [
+        [
+          "القطاع",
+          "شبك وسياجات أمنية"
+        ],
+        [
+          "المواقع",
+          "ينبع • السليل • الشقيق • نيوم • الجبيلة • الطائف"
+        ],
+        [
+          "جهات المشاريع",
+          "أرامكو • تحلية المياه • نيوم"
+        ],
+        [
+          "نطاق العمل",
+          "توريد • تركيب • تأمين محيطي"
+        ]
+      ],
+      "facts_en": [
+        [
+          "Sector",
+          "Security fencing"
+        ],
+        [
+          "Sites",
+          "Yanbu • Al-Sulayyil • Al-Shaqiq • NEOM • Al-Jubailah • Taif"
+        ],
+        [
+          "End clients",
+          "Aramco • SWCC • NEOM"
+        ],
+        [
+          "Scope",
+          "Supply • Installation • Perimeter security"
+        ]
+      ],
+      "images": [
+        "fe-barbed-long",
+        "fe-industrial",
+        "fe-green-mesh",
+        "fe-chainlink",
+        "fe-gate-night",
+        "fe-corner",
+        "fe-posts-line"
+      ]
+    },
+    {
+      "slug": "canopies",
+      "sector": "canopies",
+      "icon": "canopy",
+      "title_ar": "مظلات وسواتر وأعمال مباني",
+      "title_en": "Canopies, Screens & Building Works",
+      "kicker_ar": "حلول تظليل معمارية",
+      "kicker_en": "Architectural shading",
+      "lead_ar": "توريد وتركيب مظلات وهياكل تظليل وسواتر معمارية للمنشآت التعليمية والخدمية، بتصاميم تجمع بين الحماية من الشمس والهوية المعمارية — إلى جانب أعمال تنفيذ المباني المتكاملة من الأساسات حتى التشطيبات.",
+      "lead_en": "Supply and installation of canopies, shading structures and architectural screens for educational and service facilities — designs that combine solar protection with architectural identity — alongside integrated building works from foundations to finishing.",
+      "clients_ar": [
+        "مدارس الأنجال — الأحساء",
+        "أعمال تنفيذ المباني ضمن منظومة المقاول الرئيسي"
+      ],
+      "clients_en": [
+        "Al-Anjal Schools — Al-Ahsa",
+        "Building works within the main-contractor scope"
+      ],
+      "scope_ar": [
+        "تصميم وتنفيذ هياكل المظلات",
+        "السواتر الحديدية والمعمارية",
+        "أعمال العظم والخرسانة المسلحة",
+        "التشطيبات المعمارية والتسليم",
+        "التنسيق مع متطلبات الموقع وحركة المستخدمين"
+      ],
+      "scope_en": [
+        "Design and construction of canopy structures",
+        "Steel and architectural screens",
+        "Structural and reinforced concrete works",
+        "Architectural finishing and handover",
+        "Coordination with site and user circulation requirements"
+      ],
+      "facts_ar": [
+        [
+          "القطاع",
+          "مظلات وسواتر"
+        ],
+        [
+          "الموقع",
+          "الأحساء — المنطقة الشرقية"
+        ],
+        [
+          "نطاق العمل",
+          "تصميم • تنفيذ • تشطيب"
+        ]
+      ],
+      "facts_en": [
+        [
+          "Sector",
+          "Canopies & screens"
+        ],
+        [
+          "Location",
+          "Al-Ahsa — Eastern Province"
+        ],
+        [
+          "Scope",
+          "Design • Construction • Finishing"
+        ]
+      ],
+      "images": [
+        "wh-canopy-road",
+        "wh-louvers",
+        "wh-decor-wall",
+        "wh-ready"
+      ]
+    }
+  ],
+  "gallery": [
+    {
+      "ar": "هيكل مستودع حديدي عند الغروب — تجميع الجملونات",
+      "en": "Steel warehouse frame at dusk — truss assembly",
+      "img": "wh-frame-sunset"
+    },
+    {
+      "ar": "صوامع تغذية ملحقة بحظيرة دواجن",
+      "en": "Feed silos attached to a poultry house",
+      "img": "po-silo-house"
+    },
+    {
+      "ar": "سياج شبيك أمني بأسلاك شائكة على امتداد الموقع",
+      "en": "Long-run chain-link security fence with barbed wire",
+      "img": "fe-barbed-long"
+    },
+    {
+      "ar": "مستودع بتكسية فاتحة وأبواب جاهز للتسليم",
+      "en": "Completed warehouse with light cladding and roller doors",
+      "img": "wh-ready"
+    },
+    {
+      "ar": "خطوط علافات وتمديدات تغذية داخل الحظيرة",
+      "en": "Feeder lines and feed distribution inside a poultry house",
+      "img": "po-feeders"
+    },
+    {
+      "ar": "شرائح تكسية اتجاهية على واجهة المبنى",
+      "en": "Directional louver cladding on a building façade",
+      "img": "wh-louvers"
+    },
+    {
+      "ar": "صف حظائر دواجن مكتمل التجهيز",
+      "en": "Row of fully equipped poultry houses",
+      "img": "po-lines"
+    },
+    {
+      "ar": "مستودع منفذ بتكسية بيضاء وجملون مائل",
+      "en": "Finished warehouse with white cladding and pitched roof",
+      "img": "wh-white-hall"
+    },
+    {
+      "ar": "مستودع على مساحة واسعة — واجهة أمامية",
+      "en": "Wide-span warehouse — front elevation",
+      "img": "wh-wide"
+    },
+    {
+      "ar": "هيكل حديدي مفتوح قبل تركيب التكسية",
+      "en": "Open steel frame prior to cladding",
+      "img": "wh-frame-open"
+    },
+    {
+      "ar": "تكسية حديدية خارجية بطبقة حماية حمراء",
+      "en": "External metal cladding with protective coating",
+      "img": "wh-cladding-red"
+    },
+    {
+      "ar": "سور تكسية معالجة بلمسات نباتية",
+      "en": "Decorative cladded boundary wall with planting",
+      "img": "wh-decor-wall"
+    },
+    {
+      "ar": "مظلات مدخل وممرات حركة داخل الحرم",
+      "en": "Entrance canopies and internal circulation paths",
+      "img": "wh-canopy-road"
+    },
+    {
+      "ar": "طريق تجميع داخلي داخل حرم المشروع",
+      "en": "Internal site access road",
+      "img": "wh-yard-road"
+    },
+    {
+      "ar": "تركيب الهيكل الحديدي ليلاً بالرافعة",
+      "en": "Night-time steel erection with crane",
+      "img": "wh-steel-night"
+    },
+    {
+      "ar": "أرضية صناعية مكتملة داخل مستودع",
+      "en": "Finished industrial floor inside a warehouse",
+      "img": "wh-interior-dark"
+    },
+    {
+      "ar": "مستودع قائم بجوار ساحة تجهيز",
+      "en": "Warehouse building beside a site yard",
+      "img": "wh-hall-row2"
+    },
+    {
+      "ar": "هيكل حديدي قيد التركيب على أرض الموقع",
+      "en": "Steel frame under erection on site",
+      "img": "wh-frame-raw"
+    },
+    {
+      "ar": "موقع التنفيذ أثناء تركيب الهيكل",
+      "en": "Construction site during steel erection",
+      "img": "wh-frame-site"
+    },
+    {
+      "ar": "أرض مستوية داخل حرم المشروع قرب منشأة",
+      "en": "Levelled ground within the project plot",
+      "img": "wh-silo"
+    },
+    {
+      "ar": "صومعة معدنية بجوار المنشأة",
+      "en": "Steel silo beside the facility",
+      "img": "wh-silo-stone"
+    },
+    {
+      "ar": "حرم مشروع بمظلات إنارة أثناء التجهيز",
+      "en": "Project yard with lighting masts during preparation",
+      "img": "wh-green-line"
+    },
+    {
+      "ar": "سياج حرم المشروع على حدود الموقع",
+      "en": "Boundary fence along the site edge",
+      "img": "wh-fence-post"
+    },
+    {
+      "ar": "مجمع حظائر دواجن — مسقط جوي",
+      "en": "Poultry housing complex — aerial view",
+      "img": "po-aerial"
+    },
+    {
+      "ar": "حظائر دواجن ممتدة على مساحة واسعة",
+      "en": "Extended poultry houses across a wide site",
+      "img": "po-aerial2"
+    },
+    {
+      "ar": "حظائر دواجن متجاورة بصوامع تغذية",
+      "en": "Adjacent poultry houses with feed silos",
+      "img": "po-rows"
+    },
+    {
+      "ar": "حظائر دواجن من الجو — صفوف منتظمة",
+      "en": "Poultry houses from above — regular rows",
+      "img": "po-row-aerial"
+    },
+    {
+      "ar": "واجهة حظائر دواجن بالصوامع",
+      "en": "Poultry house elevation with silos",
+      "img": "po-row-front"
+    },
+    {
+      "ar": "ممر خدمة بين صفوف الحظائر",
+      "en": "Service alley between poultry house rows",
+      "img": "po-side"
+    },
+    {
+      "ar": "ساحة مشروع حظائر الدواجن أثناء التنفيذ",
+      "en": "Poultry project yard during construction",
+      "img": "po-yard"
+    },
+    {
+      "ar": "حظيرة دواجن قيد التجهيز",
+      "en": "Poultry house under fit-out",
+      "img": "po-hall"
+    },
+    {
+      "ar": "حظائر دواجن بجوار حوض تجميع المياه",
+      "en": "Poultry houses beside a water collection pond",
+      "img": "po-pond"
+    },
+    {
+      "ar": "ممر داخلي بخطوط علافات على الجانبين",
+      "en": "Interior aisle with feeder lines on both sides",
+      "img": "po-inside-long"
+    },
+    {
+      "ar": "تمديدات تغذية وتهوية معلقة بالسقف",
+      "en": "Suspended feed and ventilation lines",
+      "img": "po-feed-lines"
+    },
+    {
+      "ar": "هيكل حظيرة دواجن من الداخل قبل التكسية",
+      "en": "Poultry house interior structure prior to cladding",
+      "img": "po-inside-frame"
+    },
+    {
+      "ar": "أرضية حظيرة بخطوط علافات حمراء",
+      "en": "Poultry house floor with red feeder lines",
+      "img": "po-inside-red"
+    },
+    {
+      "ar": "تجهيز أرضية الحظيرة قبل التركيب",
+      "en": "Poultry house floor preparation",
+      "img": "po-floor-prep"
+    },
+    {
+      "ar": "هيكل حظيرة دواجن أثناء التنفيذ",
+      "en": "Poultry house frame during construction",
+      "img": "po-frame"
+    },
+    {
+      "ar": "حظيرة مكتملة من الداخل",
+      "en": "Completed poultry house interior",
+      "img": "po-inside-white"
+    },
+    {
+      "ar": "سياج أمني محيطي بأعمدة مجلفنة",
+      "en": "Perimeter security fence on galvanised posts",
+      "img": "fe-barbed"
+    },
+    {
+      "ar": "شبيك أمني على أعمدة مجلفنة",
+      "en": "Chain-link mesh on galvanised posts",
+      "img": "fe-chainlink"
+    },
+    {
+      "ar": "زوايا وأعمدة السياج الأمني",
+      "en": "Security fence corners and posts",
+      "img": "fe-corner"
+    },
+    {
+      "ar": "بوابة شبيك أمني — إضاءة ليلية",
+      "en": "Chain-link security gate — night lighting",
+      "img": "fe-gate-night"
+    },
+    {
+      "ar": "شبيك أمني مكسو على منشأة",
+      "en": "PVC-coated security mesh at a facility",
+      "img": "fe-green-mesh"
+    },
+    {
+      "ar": "سياج منشأة صناعية بأسلاك شائكة",
+      "en": "Industrial facility fence with barbed wire",
+      "img": "fe-industrial"
+    },
+    {
+      "ar": "سياج شبيك في موقع صحراوي",
+      "en": "Chain-link fence on a desert site",
+      "img": "fe-mesh-desert"
+    },
+    {
+      "ar": "تأسيس أعمدة السياج على الأرض",
+      "en": "Fence post installation on site",
+      "img": "fe-posts-desert"
+    },
+    {
+      "ar": "تخطيط أعمدة السياج قبل شد الشبك",
+      "en": "Fence post alignment prior to mesh tensioning",
+      "img": "fe-posts-line"
+    },
+    {
+      "ar": "سياج على حرم الطريق",
+      "en": "Roadside security fence",
+      "img": "fe-roadside"
+    }
+  ],
+  "values": [
+    {
+      "n": "01",
+      "ar": "الجودة",
+      "en": "Quality",
+      "desc_ar": "نحرص دائماً على تقديم خدماتنا بجودة هي مفتاحنا لتعزيز مصداقيتنا ومكانتنا لدى عملائنا، وتكوين علاقات طويلة الأمد معهم.",
+      "desc_en": "We deliver every service to a standard of quality that underpins our credibility and standing with clients, and builds long-term relationships."
+    },
+    {
+      "n": "02",
+      "ar": "الثقة",
+      "en": "Trust",
+      "desc_ar": "الثقة هي مفتاح تعزيز مصداقيتنا ومكانتنا لدى عملائنا، وبناء علاقات طويلة الأمد معهم على أساس من الالتزام.",
+      "desc_en": "Trust is the key to our credibility and standing with clients — long-term relationships built on commitment."
+    },
+    {
+      "n": "03",
+      "ar": "الاحترافية",
+      "en": "Professionalism",
+      "desc_ar": "نسعى دائماً لتقديم خدمات على مستوى عالٍ من الاحترافية والمهنية في كل تفاصيل التنفيذ.",
+      "desc_en": "We pursue a high level of professionalism and technical rigour in every detail of execution."
+    },
+    {
+      "n": "04",
+      "ar": "الشفافية",
+      "en": "Transparency",
+      "desc_ar": "نتسم بأعلى مستويات النزاهة والمصداقية والوضوح في تعاملاتنا مع عملائنا وشركائنا.",
+      "desc_en": "The highest levels of integrity, credibility and clarity govern every dealing with our clients and partners."
+    }
+  ],
+  "hse": [
+    {
+      "ar": "تشجيع الأنشطة الآمنة في جميع أعمال المؤسسة.",
+      "en": "Encouraging safe practice across all company activities."
+    },
+    {
+      "ar": "ترقية الموظفين الذين حصلوا على شهادات السلامة من العملاء.",
+      "en": "Recognising employees who obtain client safety certifications."
+    },
+    {
+      "ar": "اعتماد تطوّر الأعمال الناجح على الأنشطة الآمنة، كونها عاملاً مهماً لمتطلبات العميل.",
+      "en": "Safe operations are the basis of successful progress and a key client requirement."
+    },
+    {
+      "ar": "توفير التدريب المناسب وتطوير معارف ومهارات الصحة والسلامة البيئية لموظفينا.",
+      "en": "Providing appropriate training and developing our teams' HSE knowledge and skills."
+    },
+    {
+      "ar": "توجيه جميع العاملين للإبلاغ عن أي أعمال غير آمنة للمشرف المباشر.",
+      "en": "Directing all workers to report unsafe acts to their immediate supervisor."
+    },
+    {
+      "ar": "التأكد من السلامة قبل البدء في أي عمل.",
+      "en": "Confirming safety before starting any task."
+    },
+    {
+      "ar": "لا يُحتسب التأخير في العمل بسبب مخاوف تتعلق بالسلامة.",
+      "en": "No delay caused by safety concerns is held against the team."
+    }
+  ],
+  "org": {
+    "ar": [
+      {
+        "role": "المدير العام",
+        "en": "General Manager",
+        "children": [
+          {
+            "role": "المدير التنفيذي",
+            "en": "Executive Director",
+            "children": [
+              {
+                "role": "إدارة المشاريع",
+                "en": "Projects Management",
+                "children": [
+                  {
+                    "role": "مشرف البناء",
+                    "en": "Construction Supervisor",
+                    "children": []
+                  },
+                  {
+                    "role": "مشرف الصيانة",
+                    "en": "Maintenance Supervisor",
+                    "children": []
+                  },
+                  {
+                    "role": "الأمن والسلامة",
+                    "en": "HSE",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "role": "الموارد البشرية",
+                "en": "Human Resources",
+                "children": [
+                  {
+                    "role": "علاقات الموظفين",
+                    "en": "Employee Relations",
+                    "children": []
+                  },
+                  {
+                    "role": "التدريب والتأهيل",
+                    "en": "Training & Development",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "role": "الإدارة المالية",
+                "en": "Finance",
+                "children": [
+                  {
+                    "role": "الرواتب",
+                    "en": "Payroll",
+                    "children": []
+                  },
+                  {
+                    "role": "الميزانية",
+                    "en": "Budget",
+                    "children": []
+                  },
+                  {
+                    "role": "المدفوعات",
+                    "en": "Payments",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "role": "السكرتارية",
+                "en": "Secretariat",
+                "children": []
+              },
+              {
+                "role": "العلاقات العامة",
+                "en": "Public Relations",
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "pages": {
+    "home": {
+      "ar": {
+        "title": "ثبات الأمجاد للمقاولات العامة | مقاول رئيسي — هناجر ومستودعات وسياجات",
+        "desc": "شركة ثبات الأمجاد للتجارة والمقاولات — مقاول رئيسي في الرياض يقدّم حلولاً إنشائية وهندسية متكاملة: الهناجر والمستودعات، حظائر الدواجن، الشبك والسياجات الأمنية، المظلات والسواتر، والهياكل المعدنية. عشرون مشروعاً منفذاً عبر مناطق المملكة."
+      },
+      "en": {
+        "title": "Thabat Al-Amjad Contracting | Hangars, Warehouses & Fencing — Riyadh",
+        "desc": "Thabat Al-Amjad Trading & Contracting Co. — a Riyadh-based main contractor delivering hangars and warehouses, poultry houses, security fencing, canopies and steel structures. Twenty executed projects across the Kingdom of Saudi Arabia."
+      }
+    },
+    "about": {
+      "ar": {
+        "title": "من نحن | ثبات الأمجاد للمقاولات العامة",
+        "desc": "تعرّف على شركة ثبات الأمجاد للمقاولات العامة: رؤيتنا ورسالتنا وقيمنا، وهيكلنا الإداري، وبيانات التسجيل الرسمية — خبرة ميدانية ورؤية هندسية وسجلّ إنجاز يمتد عبر مناطق المملكة."
+      },
+      "en": {
+        "title": "About Us | Thabat Al-Amjad Contracting",
+        "desc": "Learn about Thabat Al-Amjad Contracting: our vision, mission and values, organisational structure and official registration details — field expertise and engineering vision across the Kingdom."
+      }
+    },
+    "services": {
+      "ar": {
+        "title": "خدماتنا وتخصصاتنا | ثبات الأمجاد للمقاولات العامة",
+        "desc": "اثنا عشر قطاعاً تخصصياً تحت مظلة مقاول رئيسي واحد: تنفيذ المباني، الهناجر والمستودعات، الهياكل المعدنية، حظائر الدواجن، الشبك والسياجات الأمنية، المظلات، الطرق، البنية التحتية، والترميم."
+      },
+      "en": {
+        "title": "Services & Specialisations | Thabat Al-Amjad Contracting",
+        "desc": "Twelve specialised sectors under one main contractor: building works, hangars and warehouses, steel structures, poultry houses, security fencing, canopies, roads, infrastructure and renovation."
+      }
+    },
+    "projects": {
+      "ar": {
+        "title": "مشاريعنا المنفذة | ثبات الأمجاد للمقاولات العامة",
+        "desc": "سجل مشاريع شركة ثبات الأمجاد: عشرون مشروعاً منفذاً كمقاول رئيسي عبر أربعة عشر موقعاً في المملكة — مستودعات وهناجر، حظائر دواجن، شبك وسياجات أمنية، ومظلات."
+      },
+      "en": {
+        "title": "Executed Projects | Thabat Al-Amjad Contracting",
+        "desc": "Thabat Al-Amjad project register: twenty executed projects as main contractor across fourteen locations in the Kingdom — warehouses and hangars, poultry houses, security fencing and canopies."
+      }
+    },
+    "quality": {
+      "ar": {
+        "title": "الجودة والسلامة | ثبات الأمجاد للمقاولات العامة",
+        "desc": "سياسة الجودة وقواعد السلامة والصحة البيئية (HSE) في شركة ثبات الأمجاد: إجراءات موثّقة تُطبّق على جميع الفرق وفي كل موقع، مع هيكل إداري واضح وإشراف هندسي متخصص."
+      },
+      "en": {
+        "title": "Quality & Safety | Thabat Al-Amjad Contracting",
+        "desc": "Quality policy and HSE rules at Thabat Al-Amjad: documented procedures applied across all teams and sites, supported by a clear organisational structure and specialist engineering supervision."
+      }
+    },
+    "contact": {
+      "ar": {
+        "title": "تواصل معنا | ثبات الأمجاد للمقاولات العامة",
+        "desc": "تواصل مع شركة ثبات الأمجاد للمقاولات العامة في الرياض: أرقام الإدارة، البريد الإلكتروني، العنوان الوطني، ونموذج لطلب عرض سعر أو زيارة موقع."
+      },
+      "en": {
+        "title": "Contact Us | Thabat Al-Amjad Contracting",
+        "desc": "Contact Thabat Al-Amjad Contracting in Riyadh: management phone numbers, email, national address, and a request form for quotations or site visits."
+      }
+    },
+    "gallery": {
+      "ar": {
+        "title": "معرض الأعمال الإنشائية | ثبات الأمجاد للمقاولات العامة",
+        "desc": "معرض موثّق من مواقع تنفيذ شركة ثبات الأمجاد: الأساسات، الهياكل الخرسانية، المستودعات والهناجر، الهياكل الحديدية، التشطيبات والبنية التحتية."
+      },
+      "en": {
+        "title": "Construction Gallery | Thabat Al-Amjad Contracting",
+        "desc": "A documented gallery from Thabat Al-Amjad sites: foundations, concrete frames, warehouses and hangars, steel structures, finishing and infrastructure."
+      }
+    },
+    "privacy": {
+      "ar": {
+        "title": "سياسة الخصوصية | ثبات الأمجاد للمقاولات العامة",
+        "desc": "سياسة خصوصية موقع شركة ثبات الأمجاد للمقاولات العامة: البيانات المقدمة عبر النموذج، طريقة إرسالها، الغرض من استخدامها، ومدة الاحتفاظ بها."
+      },
+      "en": {
+        "title": "Privacy Policy | Thabat Al-Amjad Contracting",
+        "desc": "Privacy policy for the Thabat Al-Amjad Contracting website: data submitted through the form, how it is delivered, its purpose of use, and retention."
+      }
+    },
+    "thanks": {
+      "ar": {
+        "title": "تم استلام طلبك | ثبات الأمجاد للمقاولات العامة",
+        "desc": "تم تجهيز طلبك وإرساله. سيتواصل معك فريق شركة ثبات الأمجاد خلال 24 ساعة عمل."
+      },
+      "en": {
+        "title": "Request received | Thabat Al-Amjad Contracting",
+        "desc": "Your request has been prepared. The Thabat Al-Amjad team will respond within 24 working hours."
+      }
+    }
+  },
+  "copy": {
+    "ar": {
+      "nav_home": "الرئيسية",
+      "nav_about": "من نحن",
+      "nav_services": "خدماتنا",
+      "nav_projects": "مشاريعنا",
+      "nav_quality": "الجودة والسلامة",
+      "nav_contact": "تواصل معنا",
+      "nav_gallery": "معرض الأعمال",
+      "cta_quote": "اطلب عرض سعر",
+      "cta_projects": "استعرض المشاريع",
+      "cta_profile": "الملف التعريفي",
+      "cta_more": "التفاصيل",
+      "cta_all_projects": "جميع المشاريع",
+      "cta_all_services": "جميع الخدمات",
+      "call_now": "اتصل الآن",
+      "whatsapp": "واتساب",
+      "loading": "جارٍ التحميل"
+    },
+    "en": {
+      "nav_home": "Home",
+      "nav_about": "About",
+      "nav_services": "Services",
+      "nav_projects": "Projects",
+      "nav_quality": "Quality & Safety",
+      "nav_contact": "Contact",
+      "nav_gallery": "Gallery",
+      "cta_quote": "Request a Quote",
+      "cta_projects": "View Projects",
+      "cta_profile": "Company Profile",
+      "cta_more": "Details",
+      "cta_all_projects": "All Projects",
+      "cta_all_services": "All Services",
+      "call_now": "Call now",
+      "whatsapp": "WhatsApp",
+      "loading": "Loading"
+    }
+  },
+  "site_url": "http://localhost:8000",
+  "settings": {
+    "site_url": "",
+    "analytics": "",
+    "form_endpoint": "",
+    "whatsapp": "966544262046",
+    "maintenance": false,
+    "notice_bar": {
+      "enabled": false,
+      "ar": "",
+      "en": ""
+    },
+    "show_quote_form": true
+  },
+  "_rev": 64,
+  "_updated_at": "2026-12-02 01:13:14",
+  "_updated_by": "admin"
+}
