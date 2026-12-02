@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /*/thanks.html$
 
-Sitemap: https://thabat-alamjad.pages.dev/sitemap.xml
+Sitemap: https://thabat-alamjad.koolijihad.workers.dev/sitemap.xml

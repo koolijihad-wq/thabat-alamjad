@@ -1,0 +1,27 @@
+# أمان
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+
+# الأصول الثابتة — تخزين طويل
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# الخطوط
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+  Access-Control-Allow-Origin: *
+
+# الصور
+/assets/img/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# HTML — تحقق دائم
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# إخفاء لوحة الإدارة عن الفهرسة
+/admin-console.html
+  X-Robots-Tag: noindex, nofollow
